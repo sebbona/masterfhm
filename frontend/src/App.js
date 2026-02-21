@@ -580,7 +580,7 @@ function App() {
                           <tbody>
                             {openTrades.length === 0 ? (
                               <tr>
-                                <td colSpan="7" className="text-center py-8 text-slate-500">
+                                <td colSpan={7} className="text-center py-8 text-slate-500">
                                   No open positions
                                 </td>
                               </tr>
