@@ -1,34 +1,132 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
+/* Trading Dashboard Specific Styles */
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1rem;
+  padding: 1rem;
+  height: calc(100vh - 64px);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
+.chart-container {
+  grid-column: span 12;
+  height: 400px;
 }
 
-.App-header {
-    background-color: #0f0f10;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
+@media (min-width: 1024px) {
+  .chart-container {
+    grid-column: span 8;
+    height: 100%;
+  }
 }
 
-.App-link {
-    color: #61dafb;
+.sidebar-panel {
+  grid-column: span 12;
 }
 
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+@media (min-width: 1024px) {
+  .sidebar-panel {
+    grid-column: span 4;
+  }
+}
+
+/* Candlestick Chart Styles */
+.candle-green {
+  fill: #10b981;
+  stroke: #10b981;
+}
+
+.candle-red {
+  fill: #ef4444;
+  stroke: #ef4444;
+}
+
+/* Signal Cards */
+.signal-card {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.signal-card:hover {
+  transform: translateY(-2px);
+}
+
+/* Status Indicators */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.status-dot.online {
+  background-color: #10b981;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.6);
+}
+
+.status-dot.offline {
+  background-color: #ef4444;
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.6);
+}
+
+/* Table Styles */
+.trading-table {
+  width: 100%;
+  font-size: 0.875rem;
+}
+
+.trading-table th {
+  font-size: 0.625rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: hsl(215, 20%, 55%);
+  padding: 0.75rem 1rem;
+  text-align: left;
+  background: hsl(222, 47%, 5%);
+}
+
+.trading-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid hsl(217, 33%, 15%);
+}
+
+/* Metric Cards */
+.metric-card {
+  background: hsl(222, 47%, 5%);
+  border: 1px solid hsl(217, 33%, 15%);
+  border-radius: 0.25rem;
+  padding: 1rem;
+}
+
+.metric-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.metric-label {
+  font-size: 0.625rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: hsl(215, 20%, 55%);
+}
+
+/* Navigation */
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 0.25rem;
+  color: hsl(215, 20%, 55%);
+  transition: all 0.15s ease;
+}
+
+.nav-item:hover,
+.nav-item.active {
+  background: hsl(217, 33%, 12%);
+  color: hsl(210, 40%, 98%);
+}
+
+.nav-item.active {
+  border-left: 2px solid hsl(217, 91%, 60%);
 }
