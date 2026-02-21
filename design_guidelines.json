@@ -1,0 +1,167 @@
+{
+  "identity": {
+    "persona": "E1",
+    "tone": "Professional, Precision-Engineered, High-Frequency, Trusted",
+    "core_principles": [
+      "Data Density over White Space (for this specific context)",
+      "Zero Latency Visuals - UI must feel instant",
+      "Functionality is Beauty - No decorative fluff, every pixel serves data",
+      "Dark Mode Only - The cockpit for the night shift trader"
+    ]
+  },
+  "visual_system": {
+    "theme": "dark",
+    "colors": {
+      "palette": {
+        "background": {
+          "default": "#020617",
+          "paper": "#0f172a",
+          "subtle": "#1e293b"
+        },
+        "primary": {
+          "main": "#3b82f6",
+          "hover": "#2563eb",
+          "text": "#ffffff"
+        },
+        "success": {
+          "main": "#10b981",
+          "glow": "0 0 10px rgba(16, 185, 129, 0.4)"
+        },
+        "danger": {
+          "main": "#ef4444",
+          "glow": "0 0 10px rgba(239, 68, 68, 0.4)"
+        },
+        "warning": {
+          "main": "#f59e0b"
+        },
+        "text": {
+          "primary": "#f8fafc",
+          "secondary": "#94a3b8",
+          "muted": "#64748b"
+        },
+        "border": {
+          "default": "#1e293b",
+          "active": "#334155"
+        }
+      },
+      "usage_rules": [
+        "NEVER use pure black (#000000) for backgrounds, use Slate-950 (#020617)",
+        "Green (#10b981) is ONLY for Buy Signals / Profit / Online Status",
+        "Red (#ef4444) is ONLY for Sell Signals / Loss / Offline Status",
+        "Use Blue (#3b82f6) for Neutral Actions (Settings, Config, Info)",
+        "Gradients are FORBIDDEN on data surfaces. Flat colors only for readability"
+      ]
+    },
+    "typography": {
+      "font_family": {
+        "headings": "Chivo, sans-serif",
+        "body": "Manrope, sans-serif",
+        "mono": "JetBrains Mono, monospace"
+      },
+      "imports": [
+        "https://fonts.googleapis.com/css2?family=Chivo:wght@300;400;700;900&family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@400;500;600;700&display=swap"
+      ],
+      "styles": {
+        "h1": "text-4xl font-black tracking-tight font-heading text-slate-100",
+        "h2": "text-2xl font-bold tracking-tight font-heading text-slate-100",
+        "h3": "text-xl font-bold font-heading text-slate-200",
+        "body": "text-sm font-body text-slate-400 leading-relaxed",
+        "data_value": "text-base font-mono font-medium text-slate-100",
+        "data_label": "text-xs font-body uppercase tracking-wider text-slate-500"
+      }
+    },
+    "spacing": {
+      "base_scale": 4,
+      "container_padding": "p-4 md:p-6",
+      "grid_gap": "gap-4",
+      "component_radius": "rounded-sm"
+    },
+    "borders": {
+      "style": "border border-slate-800",
+      "active": "border-slate-700"
+    },
+    "shadows": {
+      "card": "none",
+      "floating": "shadow-2xl shadow-black/50"
+    }
+  },
+  "components": {
+    "library": "shadcn/ui",
+    "customization_rules": [
+      "Radius: Override default 'rounded-md' to 'rounded-sm' or 'rounded-none' for a sharper, technical look",
+      "Inputs: Use 'bg-slate-900 border-slate-700 focus:ring-blue-500/20 focus:border-blue-500'",
+      "Cards: Remove shadows, rely on borders. 'bg-slate-900/50 border-slate-800'",
+      "Buttons: 'font-medium tracking-wide rounded-sm'. Primary: 'bg-blue-600 hover:bg-blue-500'. Destructive: 'bg-red-900/50 text-red-200 hover:bg-red-900'",
+      "Tables: Compact density. 'text-sm'. Header: 'bg-slate-900/80 text-slate-400 uppercase tracking-wider text-[10px]'"
+    ],
+    "specific_components": {
+      "StatusBadge": {
+        "styles": "inline-flex items-center px-2 py-0.5 rounded text-xs font-medium",
+        "variants": {
+          "active": "bg-emerald-500/10 text-emerald-500 border border-emerald-500/20",
+          "inactive": "bg-slate-800 text-slate-400 border border-slate-700",
+          "error": "bg-red-500/10 text-red-500 border border-red-500/20"
+        }
+      },
+      "MetricCard": {
+        "structure": "p-4 border border-slate-800 bg-slate-900/40"
+      }
+    }
+  },
+  "layout_strategies": {
+    "dashboard_grid": {
+      "type": "Bento Grid Mode B (High Density)",
+      "structure": [
+        "Header: Full width, low height (60px)",
+        "Sidebar (Optional): Collapsible, Icons only on mobile",
+        "Main Grid: grid-cols-12 gap-4",
+        "  - Market Overview (Ticker): col-span-12 h-[40px]",
+        "  - Main Chart: col-span-12 lg:col-span-8 row-span-2 h-[400px] lg:h-[600px]",
+        "  - Strategy Control: col-span-12 lg:col-span-4 h-[300px]",
+        "  - Positions Table: col-span-12 lg:col-span-4 h-[300px]"
+      ]
+    },
+    "navigation": {
+      "style": "Top bar or thin left sidebar",
+      "items": ["Dashboard", "Strategies", "History", "Settings"]
+    }
+  },
+  "assets": {
+    "icons": {
+      "library": "lucide-react",
+      "style": "Stroke width 1.5px (Thin/Technical)",
+      "mappings": {
+        "dashboard": "LayoutDashboard",
+        "strategy": "Cpu",
+        "history": "History",
+        "settings": "Settings",
+        "profit": "TrendingUp",
+        "loss": "TrendingDown",
+        "connect": "Wifi",
+        "disconnect": "WifiOff"
+      }
+    },
+    "images": [
+      {
+        "category": "auth_background",
+        "url": "https://images.unsplash.com/photo-1569379227290-9e69843d71a9?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "desc": "Abstract Neon Bull Market Signage"
+      },
+      {
+        "category": "empty_state_chart",
+        "url": "https://images.pexels.com/photos/10628029/pexels-photo-10628029.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "desc": "Digital Screen Crypto Graph"
+      }
+    ]
+  },
+  "universal_guidelines": [
+    "DATA-TESTID IS MANDATORY for all interactive elements (buttons, inputs, rows). Format: 'page-section-element'",
+    "NO GRADIENTS on buttons or cards. Flat, solid colors only.",
+    "Animations must be faster than 200ms. 'duration-150'.",
+    "Use 'backdrop-blur-md' sparingly, only for sticky headers/overlays.",
+    "Scrollbars must be thin and styled: 'scrollbar-thin scrollbar-thumb-slate-700 scrollbar-track-transparent'",
+    "All numbers showing money MUST use monospace font: 'font-mono'.",
+    "Positive numbers (+2.4%) must be Green-500. Negative numbers (-1.2%) must be Red-500."
+  ],
+  "instructions_to_main_agent": "1. Import the fonts in index.css immediately. 2. Configure tailwind.config.js to add the custom colors (slate-950) and fonts. 3. Build the layout using CSS Grid, not Flexbox, for the main dashboard to ensure rigid structure. 4. Use Recharts with 'ResponsiveContainer' but ensure parent has defined height."
+}
