@@ -243,6 +243,7 @@ function createFloatingFragments(size, color) {
  * @param {number}  glowIntensity     - Glow brightness (default: 1.5)
  * @param {number}  displacementScale - Vertex displacement (default: 0.15)
  * @param {boolean} wireframe         - Wireframe mode (default: true)
+ * @param {object}  audioDataRef      - Ref with { amplitude, bass, mid, treble, isActive }
  * @param {string}  className         - Additional CSS classes
  * @param {object}  style             - Additional inline styles
  */
@@ -254,15 +255,16 @@ export const HolographicAvatar = ({
   glowIntensity = 1.5,
   displacementScale = 0.15,
   wireframe = true,
+  audioDataRef = null,
   className = '',
   style = {},
 }) => {
   const containerRef = useRef(null);
-  const propsRef = useRef({ color, particleCount, rotationSpeed, glowIntensity, displacementScale, wireframe });
+  const propsRef = useRef({ color, particleCount, rotationSpeed, glowIntensity, displacementScale, wireframe, audioDataRef });
   const sceneRef = useRef(null);
 
   // Keep propsRef in sync
-  propsRef.current = { color, particleCount, rotationSpeed, glowIntensity, displacementScale, wireframe };
+  propsRef.current = { color, particleCount, rotationSpeed, glowIntensity, displacementScale, wireframe, audioDataRef };
 
   useEffect(() => {
     const container = containerRef.current;
@@ -271,8 +273,6 @@ export const HolographicAvatar = ({
     let animId;
     const startTime = performance.now();
     let lastColor = color;
-    let lastGlow = glowIntensity;
-    let lastDisp = displacementScale;
     let lastWireframe = wireframe;
 
     // --- Renderer ---
@@ -421,35 +421,36 @@ export const HolographicAvatar = ({
         lastColor = props.color;
       }
 
-      // Glow update
-      if (props.glowIntensity !== lastGlow) {
-        wireframeMat.uniforms.uGlowIntensity.value = props.glowIntensity;
-        glowMat.uniforms.uGlowIntensity.value = props.glowIntensity;
-        lastGlow = props.glowIntensity;
-      }
-
-      // Displacement update
-      if (props.displacementScale !== lastDisp) {
-        wireframeMat.uniforms.uDisplacementScale.value = props.displacementScale;
-        glowMat.uniforms.uDisplacementScale.value = props.displacementScale;
-        lastDisp = props.displacementScale;
-      }
-
       // Wireframe toggle
       if (props.wireframe !== lastWireframe) {
         wireframeMat.wireframe = props.wireframe;
         lastWireframe = props.wireframe;
       }
 
-      // Particle count
-      particleGeo.setDrawRange(0, props.particleCount);
+      // --- Audio Reactivity ---
+      const audio = props.audioDataRef?.current;
+      const hasAudio = audio && audio.isActive;
 
-      // Sphere rotation
-      sphereGroup.rotation.y = t * props.rotationSpeed;
+      const dispVal = props.displacementScale + (hasAudio ? audio.bass * 0.4 : 0);
+      const glowVal = props.glowIntensity + (hasAudio ? audio.mid * 2.5 : 0);
+      const rotVal = props.rotationSpeed + (hasAudio ? audio.amplitude * 1.0 : 0);
+      const coreExtra = hasAudio ? audio.amplitude * 0.6 : 0;
+      const particleBoost = hasAudio ? Math.floor(audio.treble * 400) : 0;
+
+      wireframeMat.uniforms.uDisplacementScale.value = dispVal;
+      glowMat.uniforms.uDisplacementScale.value = dispVal;
+      wireframeMat.uniforms.uGlowIntensity.value = glowVal;
+      glowMat.uniforms.uGlowIntensity.value = glowVal;
+
+      // Particle count with audio boost
+      particleGeo.setDrawRange(0, Math.min(props.particleCount + particleBoost, 800));
+
+      // Sphere rotation with audio modulation
+      sphereGroup.rotation.y = t * rotVal;
       sphereGroup.rotation.x = Math.sin(t * 0.2) * 0.12;
 
-      // Core pulse
-      const coreScale = 1 + Math.sin(t * 2) * 0.08;
+      // Core pulse with audio amplitude
+      const coreScale = 1 + Math.sin(t * 2) * 0.08 + coreExtra;
       coreMesh.scale.setScalar(coreScale);
 
       // Fragment animation

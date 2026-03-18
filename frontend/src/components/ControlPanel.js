@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Slider } from '@/components/ui/slider';
 import { Switch } from '@/components/ui/switch';
-import { Settings, RotateCcw, Sparkles, Layers, Move, X } from 'lucide-react';
+import { Settings, RotateCcw, Sparkles, Layers, Move, X, Mic, Music, Volume2, Square } from 'lucide-react';
 
 const COLOR_PRESETS = [
   { name: 'Cyan', value: '#00F3FF' },
@@ -13,7 +13,7 @@ const COLOR_PRESETS = [
   { name: 'Ice', value: '#60A5FA' },
 ];
 
-export const ControlPanel = ({ settings, onChange }) => {
+export const ControlPanel = ({ settings, onChange, audio }) => {
   const [isOpen, setIsOpen] = useState(true);
 
   const update = (key, value) => {
@@ -168,6 +168,89 @@ export const ControlPanel = ({ settings, onChange }) => {
                 </div>
               </div>
             </div>
+
+            {/* Audio Reactivity Section */}
+            {audio && (
+              <div className="px-5 py-4 border-t border-white/[0.06] space-y-3" data-testid="audio-section">
+                <span className="font-rajdhani text-xs font-medium tracking-wide text-white/40 uppercase block">
+                  Audio Reactivity
+                </span>
+
+                {/* Mic / File buttons */}
+                <div className="flex gap-2">
+                  <button
+                    data-testid="audio-mic-btn"
+                    onClick={audio.isActive && audio.source === 'mic' ? audio.stopAll : audio.startMic}
+                    className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-rajdhani font-medium tracking-wide transition-all duration-200
+                      ${audio.source === 'mic'
+                        ? 'bg-cyan-500/20 text-cyan-400 border border-cyan-400/40 shadow-[0_0_10px_rgba(0,243,255,0.15)]'
+                        : 'bg-white/[0.04] text-white/40 border border-white/[0.08] hover:border-white/20 hover:text-white/60'}`}
+                  >
+                    <Mic size={13} />
+                    {audio.source === 'mic' ? 'ACTIVE' : 'MIC'}
+                  </button>
+
+                  <label
+                    data-testid="audio-file-btn"
+                    className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-rajdhani font-medium tracking-wide cursor-pointer transition-all duration-200
+                      ${audio.source === 'file'
+                        ? 'bg-cyan-500/20 text-cyan-400 border border-cyan-400/40 shadow-[0_0_10px_rgba(0,243,255,0.15)]'
+                        : 'bg-white/[0.04] text-white/40 border border-white/[0.08] hover:border-white/20 hover:text-white/60'}`}
+                  >
+                    <Music size={13} />
+                    {audio.source === 'file' ? 'PLAYING' : 'FILE'}
+                    <input
+                      type="file"
+                      accept="audio/*"
+                      className="hidden"
+                      onChange={(e) => {
+                        if (e.target.files[0]) audio.startFile(e.target.files[0]);
+                        e.target.value = '';
+                      }}
+                    />
+                  </label>
+                </div>
+
+                {/* File name */}
+                {audio.fileName && (
+                  <p className="font-mono text-[10px] text-cyan-400/40 truncate">
+                    {audio.fileName}
+                  </p>
+                )}
+
+                {/* Stop button */}
+                {audio.isActive && (
+                  <button
+                    data-testid="audio-stop-btn"
+                    onClick={audio.stopAll}
+                    className="w-full py-1.5 rounded-lg text-xs font-rajdhani font-medium tracking-wide
+                      bg-red-500/10 text-red-400/80 border border-red-400/20 hover:border-red-400/40 transition-all duration-200
+                      flex items-center justify-center gap-1.5"
+                  >
+                    <Square size={11} />
+                    STOP
+                  </button>
+                )}
+
+                {/* Sensitivity slider */}
+                <ControlItem
+                  icon={<Volume2 size={14} />}
+                  label="Sensitivity"
+                  value={audio.sensitivity.toFixed(1)}
+                  testId="audio-sensitivity"
+                >
+                  <Slider
+                    data-testid="audio-sensitivity-slider"
+                    value={[audio.sensitivity]}
+                    onValueChange={(v) => audio.setSensitivity(v[0])}
+                    min={0.5}
+                    max={3}
+                    step={0.1}
+                    className="slider-cyan"
+                  />
+                </ControlItem>
+              </div>
+            )}
 
             {/* Footer */}
             <div className="px-5 py-3 border-t border-white/[0.06]">
