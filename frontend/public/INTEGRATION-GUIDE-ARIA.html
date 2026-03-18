@@ -1,0 +1,142 @@
+<!-- ============================================================
+     GUIDE D'INTEGRATION : Avatar Holographique dans ARIA v6
+     ============================================================
+
+     3 ETAPES SIMPLES :
+     
+     1. Remplacer l'import Three.js local par le CDN
+     2. Ajouter le script holographic-avatar-standalone.js
+     3. Modifier init3D() et setBehavior()
+
+     ============================================================ -->
+
+<!-- ============================================================
+     ETAPE 1 : Dans le <head>, remplacer :
+     
+       <script src="js/three.min.js"></script>
+     
+     Par :
+============================================================ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.170.0/three.min.js"></script>
+<script src="holographic-avatar-standalone.js"></script>
+
+
+<!-- ============================================================
+     ETAPE 2 : Dans le <body>, SUPPRIMER le bloc CSS avatar :
+     
+       <div id="css-avatar-wrap" ...>
+         <div id="css-avatar">
+           <div class="csa-ring csa-r1"></div>
+           ...
+         </div>
+       </div>
+     
+     Et le REMPLACER par :
+============================================================ -->
+<div id="css-avatar-wrap" style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:0;"></div>
+
+
+<!-- ============================================================
+     ETAPE 3 : Dans le <script> principal, REMPLACER 
+     la fonction init3D() par ce code :
+============================================================ -->
+<script>
+  // === HOLOGRAPHIC AVATAR INTEGRATION ===
+  
+  // Variable globale pour le controller
+  let holoAvatar = null;
+  let holoAudio = null;
+  
+  function init3D() {
+    const container = document.getElementById('css-avatar-wrap');
+    if (!container) return;
+    
+    // Initialiser l'avatar holographique
+    holoAvatar = initHolographicAvatar(container, {
+      size: 1.5,
+      color: '#00e5ff',        // Cyan ARIA
+      particleCount: 300,
+      rotationSpeed: 0.25,
+      glowIntensity: 1.4,
+      displacementScale: 0.12,
+      wireframe: true,
+      background: null,        // Transparent (le fond CSS ARIA est visible)
+      cameraZ: 4.2,
+    });
+    
+    // Initialiser l'analyseur audio (optionnel)
+    holoAudio = createHoloAudioAnalyzer();
+    
+    // Montrer le canvas
+    const canvas3d = document.getElementById('canvas3d');
+    if (canvas3d) canvas3d.style.display = 'none'; // Cacher l'ancien canvas
+    
+    console.log('%c[HOLO] Avatar holographique initialisé', 'color:#00e5ff;');
+  }
+  
+  
+  // === MODIFIER setBehavior() pour connecter les etats ===
+  // Trouver la fonction setBehavior existante et AJOUTER ce code
+  // au debut de la fonction :
+  
+  // function setBehavior(state) {
+  //   // >>> AJOUTER CETTE LIGNE <<<
+  //   if (holoAvatar) holoAvatar.setState(state);
+  //   
+  //   // ... reste du code existant ...
+  // }
+  
+  
+  // === REACTIIVITE AUDIO (optionnel) ===
+  // Pour connecter l'audio au micro :
+  
+  function toggleHoloMic() {
+    if (!holoAudio || !holoAvatar) return;
+    
+    if (holoAudio.audioData.isActive) {
+      holoAudio.stop();
+      holoAvatar.setAudioData(null);
+    } else {
+      holoAudio.startMic().then(() => {
+        // Mettre a jour les donnees audio a chaque frame
+        function updateAudio() {
+          if (!holoAudio.audioData.isActive) return;
+          holoAvatar.setAudioData(holoAudio.audioData);
+          requestAnimationFrame(updateAudio);
+        }
+        updateAudio();
+      });
+    }
+  }
+  
+  // Pour connecter a un fichier audio :
+  function playHoloAudioFile(file) {
+    if (!holoAudio || !holoAvatar) return;
+    holoAudio.startFile(file);
+    function updateAudio() {
+      if (!holoAudio.audioData.isActive) return;
+      holoAvatar.setAudioData(holoAudio.audioData);
+      requestAnimationFrame(updateAudio);
+    }
+    updateAudio();
+  }
+  
+  
+  // === API COMPLETE ===
+  // 
+  // holoAvatar.setState('idle')       — Etat calme
+  // holoAvatar.setState('thinking')   — Pulsation violette
+  // holoAvatar.setState('speaking')   — Glow intense, rotation rapide
+  // holoAvatar.setState('buy')        — Vert
+  // holoAvatar.setState('sell')       — Rouge
+  // 
+  // holoAvatar.setColor('#ff00ff')    — Changer couleur
+  // holoAvatar.setGlowIntensity(2.5)  — Intensite glow
+  // holoAvatar.setDisplacementScale(0.3) — Deformation
+  // holoAvatar.setRotationSpeed(0.5)  — Vitesse rotation
+  // holoAvatar.setParticleCount(500)  — Nombre de particules
+  // holoAvatar.setWireframe(false)    — Desactiver wireframe
+  // 
+  // toggleHoloMic()                   — Toggle micro reactif
+  // holoAudio.setSensitivity(2.0)     — Sensibilite audio
+</script>
