@@ -1,0 +1,122 @@
+{
+  "project_name": "Holographic Avatar Component",
+  "theme": "dark",
+  "design_philosophy": {
+    "identity": "E1: The Anti-AI Designer",
+    "core_principles": [
+      "Fusion over Imitation: Mix Sci-Fi HUD aesthetics with organic movement.",
+      "Emotion First: The avatar should feel 'alive' and 'calculating', not just a spinning ball.",
+      "Content is King: The holographic data visualization is the hero. All UI supports it.",
+      "Negative Space: Use deep black void to make the glow pop.",
+      "Contrast: High contrast between the neon hologram and the void background."
+    ],
+    "anti_patterns": [
+      "No generic purple/teal gradients (unless specifically holographic cyan).",
+      "No standard 'Material Design' cards.",
+      "No flat colors without noise or texture.",
+      "No opaque solid backgrounds for overlays."
+    ]
+  },
+  "typography": {
+    "primary_font": "Orbitron",
+    "secondary_font": "Rajdhani",
+    "mono_font": "JetBrains Mono",
+    "google_fonts_url": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap",
+    "usage": {
+      "headings": "Orbitron, font-weight: 700, tracking-widest, uppercase",
+      "subheadings": "Rajdhani, font-weight: 600, tracking-wide",
+      "body": "Rajdhani, font-weight: 400",
+      "data_values": "JetBrains Mono, font-weight: 400, text-xs"
+    }
+  },
+  "colors": {
+    "palette": {
+      "background": "#020408",
+      "surface": "rgba(10, 20, 30, 0.6)",
+      "primary": "#00F3FF",
+      "primary_glow": "#00A3FF",
+      "secondary": "#0066FF",
+      "accent": "#FFFFFF",
+      "danger": "#FF2A6D",
+      "success": "#05FFA1"
+    },
+    "gradients": {
+      "hologram": "linear-gradient(135deg, #00F3FF 0%, #0066FF 100%)",
+      "glass": "linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%)"
+    }
+  },
+  "layout": {
+    "grid_system": "The 'Bento' Grid - Mode A (Asymmetry).",
+    "spacing": "Generous. Use p-8, p-12 for containers. Gap-6 or Gap-8 for grid items.",
+    "alignment": "Optical alignment. Center the sphere, but offset the controls to the side or bottom-floating.",
+    "container_style": "Full viewport height (h-screen) for the immersive experience."
+  },
+  "components": {
+    "HolographicAvatar": {
+      "path": "/app/frontend/src/components/HolographicAvatar.js",
+      "description": "The core 3D component. Renders the sphere, particles, and glow.",
+      "props": [
+        "size (number): Radius of the sphere",
+        "color (string): Primary holographic color",
+        "particleCount (number): Number of floating particles",
+        "rotationSpeed (number): Speed of auto-rotation",
+        "glitchIntensity (number): Intensity of vertex displacement"
+      ],
+      "technical_requirements": [
+        "Use @react-three/fiber Canvas",
+        "Use @react-three/drei for OrbitControls, Sphere, Points",
+        "Custom ShaderMaterial for the sphere surface (wireframe + pulse)",
+        "Custom ShaderMaterial for particles (blink + float)",
+        "Use Simplex Noise (glsl-noise) for vertex displacement"
+      ]
+    },
+    "ControlPanel": {
+      "path": "/app/frontend/src/components/ControlPanel.js",
+      "description": "Floating glassmorphism panel to adjust avatar settings.",
+      "style": "Glassmorphic. Backdrop-blur-xl, border-white/10, bg-black/40.",
+      "elements": [
+        "Sliders for Rotation Speed, Glow Intensity, Particle Count",
+        "Color Picker (or preset swatches)",
+        "Toggle for 'Wireframe' vs 'Solid' mode"
+      ]
+    }
+  },
+  "visual_enhancers": {
+    "glassmorphism": {
+      "classes": "backdrop-blur-xl bg-black/30 border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.3)]"
+    },
+    "neon_glow": {
+      "css": "box-shadow: 0 0 10px rgba(0, 243, 255, 0.5), 0 0 20px rgba(0, 243, 255, 0.3)"
+    },
+    "grid_background": {
+      "description": "Subtle vector grid in the background to give scale."
+    }
+  },
+  "motion": {
+    "strategy": "Ethereal & Fluid.",
+    "animations": [
+      "Sphere: Slow constant rotation + periodic pulse (sine wave).",
+      "Particles: Browninan motion / floating orbit around the sphere.",
+      "UI: Smooth fade-in on load (framer-motion). Hover states on controls."
+    ]
+  },
+  "assets": {
+    "icons": "lucide-react (Settings, RotateCcw, Activity, Layers, Palette)",
+    "images": []
+  },
+  "universal_guidelines": [
+    "Do not use generic centered layouts. Use asymmetry.",
+    "Dark colors look good when used independently without gradients.",
+    "Use glass-morphism effects with backdrop filters.",
+    "Every interaction needs micro-animations.",
+    "Use 2-3x more spacing than feels comfortable."
+  ],
+  "instructions_to_main_agent": [
+    "1. Install dependencies: npm install three @react-three/fiber @react-three/drei lucide-react framer-motion clsx tailwind-merge",
+    "2. Configure Tailwind to include the new colors and fonts.",
+    "3. Create the `HolographicAvatar` component using Three.js shaders (vertex/fragment) for the 'tech' look.",
+    "4. Implement the `ControlPanel` using the glassmorphism style defined.",
+    "5. Assemble the demo in `App.js` with a dark background and the avatar centered.",
+    "6. Ensure the 'Fake Glow' effect is implemented via shader or fresnel material, NOT heavy post-processing (for performance)."
+  ]
+}
