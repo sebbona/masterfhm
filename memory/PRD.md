@@ -1,39 +1,33 @@
 # Holographic Avatar - PRD
 
 ## Problem Statement
-User wants a holographic avatar - a geometric holographic sphere with particles and connected lines (like a futuristic network sphere). Must be animated with rotation, pulsation, dynamic deformation and floating particles. Built with Three.js/WebGL in React. Blue/cyan holographic color palette. Standalone reusable React component.
+User wants a holographic avatar - a geometric holographic sphere with particles and connected lines. Animated with rotation, pulsation, dynamic deformation, floating particles, and audio reactivity. Built with Three.js/WebGL in React. Blue/cyan holographic palette. Standalone reusable React component.
 
 ## Architecture
-- **Frontend**: React + Three.js (raw, no R3F due to visual-edits plugin conflict)
-- **Backend**: FastAPI (minimal, not core to this feature)
+- **Frontend**: React + raw Three.js (WebGL) + Web Audio API
+- **Backend**: FastAPI (minimal)
 - **Database**: MongoDB (not used for this feature)
 
-## User Choices
-- Geometric sphere with wireframe + particles (choice 1a)
-- Combined animations: rotation + pulsation + deformation + particles (choice 2c)
-- Blue/cyan holographic palette (choice 3a)
-- Standalone reusable React component (choice 4a)
-- Three.js / WebGL rendering (choice 5b)
+## What's Been Implemented
 
-## What's Been Implemented (2026-03-18)
-- **HolographicAvatar** component: Reusable 3D holographic sphere with:
-  - GLSL simplex noise vertex displacement
-  - Wireframe icosahedron sphere with custom shaders
-  - Fresnel-based glow envelope
-  - Inner pulsating core
-  - Orbital particle system (up to 800 particles)
-  - 18 floating triangle fragments
-  - Full prop-based customization (size, color, rotation, glow, displacement, wireframe)
-- **ControlPanel** component: Glassmorphic floating panel with sliders, color presets, wireframe toggle
-- **Demo page**: Full-viewport dark background with HUD elements
-- **Custom GLSL shaders**: Vertex displacement, wireframe glow, fresnel, particle orbit/glow
+### Phase 1 (2026-03-18) - Core Avatar
+- HolographicAvatar component: GLSL simplex noise displacement, wireframe icosahedron, fresnel glow, core, particles, fragments
+- ControlPanel: Glassmorphic panel with sliders, color presets, wireframe toggle
+- Demo page: Full-viewport dark background with HUD elements
+
+### Phase 2 (2026-03-18) - Audio Reactivity
+- useAudioAnalyzer hook: Web Audio API with microphone + file input support
+- Frequency band analysis: bass (deformation), mid (glow), treble (particles), amplitude (rotation + core)
+- Audio controls: MIC/FILE buttons, Stop button, Sensitivity slider
+- HUD audio level bars visualization
+- Real-time modulation of all avatar properties based on audio input
 
 ## Testing Results
-- Frontend: 100% pass rate (all 11 tests passed)
+- Phase 1: 11/11 tests passed (100%)
+- Phase 2: 15/15 tests passed (100%)
 
 ## Prioritized Backlog
-- P1: Add audio reactivity (avatar responds to microphone input)
-- P1: Export component as npm package
+- P1: Export as npm package for easy integration
+- P1: Add preset animation modes (idle, speaking, listening)
 - P2: Add more avatar shapes (torus, cube, custom geometry)
-- P2: Add preset animations (idle, speaking, listening)
-- P3: Add post-processing effects (bloom, chromatic aberration)
+- P3: Post-processing bloom effect option
