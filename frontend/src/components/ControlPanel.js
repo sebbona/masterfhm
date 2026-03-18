@@ -1,0 +1,200 @@
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Slider } from '@/components/ui/slider';
+import { Switch } from '@/components/ui/switch';
+import { Settings, RotateCcw, Sparkles, Layers, Move, X } from 'lucide-react';
+
+const COLOR_PRESETS = [
+  { name: 'Cyan', value: '#00F3FF' },
+  { name: 'Emerald', value: '#05FFA1' },
+  { name: 'Violet', value: '#A855F7' },
+  { name: 'Rose', value: '#FF2A6D' },
+  { name: 'Gold', value: '#FFB800' },
+  { name: 'Ice', value: '#60A5FA' },
+];
+
+export const ControlPanel = ({ settings, onChange }) => {
+  const [isOpen, setIsOpen] = useState(true);
+
+  const update = (key, value) => {
+    onChange({ ...settings, [key]: value });
+  };
+
+  return (
+    <>
+      {/* Toggle Button */}
+      <button
+        data-testid="toggle-controls-btn"
+        onClick={() => setIsOpen(!isOpen)}
+        className="fixed top-6 right-6 z-50 w-11 h-11 rounded-full flex items-center justify-center
+          backdrop-blur-xl bg-black/40 border border-white/10 text-cyan-400
+          hover:border-cyan-400/40 hover:shadow-[0_0_15px_rgba(0,243,255,0.2)]
+          transition-all duration-300"
+      >
+        {isOpen ? <X size={18} /> : <Settings size={18} />}
+      </button>
+
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            data-testid="control-panel"
+            initial={{ opacity: 0, x: 60, scale: 0.95 }}
+            animate={{ opacity: 1, x: 0, scale: 1 }}
+            exit={{ opacity: 0, x: 60, scale: 0.95 }}
+            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            className="fixed top-20 right-6 z-40 w-72
+              backdrop-blur-xl bg-black/50 border border-white/[0.08]
+              rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.5)]
+              overflow-hidden"
+          >
+            {/* Header */}
+            <div className="px-5 pt-5 pb-3 border-b border-white/[0.06]">
+              <h2
+                data-testid="panel-title"
+                className="font-orbitron text-xs font-bold tracking-[0.2em] text-cyan-400 uppercase"
+              >
+                Controls
+              </h2>
+            </div>
+
+            {/* Controls */}
+            <div className="px-5 py-4 space-y-5">
+              {/* Rotation Speed */}
+              <ControlItem
+                icon={<RotateCcw size={14} />}
+                label="Rotation"
+                value={settings.rotationSpeed.toFixed(2)}
+                testId="rotation-speed"
+              >
+                <Slider
+                  data-testid="rotation-speed-slider"
+                  value={[settings.rotationSpeed]}
+                  onValueChange={(v) => update('rotationSpeed', v[0])}
+                  min={0}
+                  max={2}
+                  step={0.05}
+                  className="slider-cyan"
+                />
+              </ControlItem>
+
+              {/* Glow Intensity */}
+              <ControlItem
+                icon={<Sparkles size={14} />}
+                label="Glow"
+                value={settings.glowIntensity.toFixed(1)}
+                testId="glow-intensity"
+              >
+                <Slider
+                  data-testid="glow-intensity-slider"
+                  value={[settings.glowIntensity]}
+                  onValueChange={(v) => update('glowIntensity', v[0])}
+                  min={0.2}
+                  max={3}
+                  step={0.1}
+                  className="slider-cyan"
+                />
+              </ControlItem>
+
+              {/* Displacement */}
+              <ControlItem
+                icon={<Move size={14} />}
+                label="Distortion"
+                value={settings.displacementScale.toFixed(2)}
+                testId="displacement"
+              >
+                <Slider
+                  data-testid="displacement-slider"
+                  value={[settings.displacementScale]}
+                  onValueChange={(v) => update('displacementScale', v[0])}
+                  min={0}
+                  max={0.5}
+                  step={0.01}
+                  className="slider-cyan"
+                />
+              </ControlItem>
+
+              {/* Particle Count */}
+              <ControlItem
+                icon={<Sparkles size={14} />}
+                label="Particles"
+                value={settings.particleCount}
+                testId="particle-count"
+              >
+                <Slider
+                  data-testid="particle-count-slider"
+                  value={[settings.particleCount]}
+                  onValueChange={(v) => update('particleCount', Math.round(v[0]))}
+                  min={50}
+                  max={800}
+                  step={50}
+                  className="slider-cyan"
+                />
+              </ControlItem>
+
+              {/* Wireframe Toggle */}
+              <div className="flex items-center justify-between" data-testid="wireframe-toggle-row">
+                <div className="flex items-center gap-2 text-white/60">
+                  <Layers size={14} />
+                  <span className="font-rajdhani text-sm font-medium tracking-wide">Wireframe</span>
+                </div>
+                <Switch
+                  data-testid="wireframe-toggle"
+                  checked={settings.wireframe}
+                  onCheckedChange={(v) => update('wireframe', v)}
+                  className="data-[state=checked]:bg-cyan-500"
+                />
+              </div>
+
+              {/* Color Presets */}
+              <div data-testid="color-presets">
+                <span className="font-rajdhani text-xs font-medium tracking-wide text-white/40 uppercase block mb-2">
+                  Color
+                </span>
+                <div className="flex gap-2 flex-wrap">
+                  {COLOR_PRESETS.map((preset) => (
+                    <button
+                      key={preset.value}
+                      data-testid={`color-preset-${preset.name.toLowerCase()}`}
+                      onClick={() => update('color', preset.value)}
+                      className={`w-7 h-7 rounded-full border-2 transition-all duration-200 hover:scale-110
+                        ${settings.color === preset.value
+                          ? 'border-white shadow-[0_0_10px_rgba(255,255,255,0.3)] scale-110'
+                          : 'border-white/10 hover:border-white/30'
+                        }`}
+                      style={{ backgroundColor: preset.value }}
+                      title={preset.name}
+                    />
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Footer */}
+            <div className="px-5 py-3 border-t border-white/[0.06]">
+              <p className="font-mono text-[10px] text-white/20 tracking-wider">
+                HOLOGRAPHIC AVATAR v1.0
+              </p>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+};
+
+function ControlItem({ icon, label, value, children, testId }) {
+  return (
+    <div data-testid={`control-${testId}`}>
+      <div className="flex items-center justify-between mb-2">
+        <div className="flex items-center gap-2 text-white/60">
+          {icon}
+          <span className="font-rajdhani text-sm font-medium tracking-wide">{label}</span>
+        </div>
+        <span className="font-mono text-xs text-cyan-400/70">{value}</span>
+      </div>
+      {children}
+    </div>
+  );
+}
+
+export default ControlPanel;

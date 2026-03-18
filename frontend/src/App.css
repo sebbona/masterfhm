@@ -1,34 +1,140 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
+/* ========================================
+   Holographic Avatar - Demo Page Styles
+   ======================================== */
+
+.app-root {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #020408;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
+/* Subtle grid background */
+.bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 243, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 243, 255, 0.025) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+  z-index: 1;
 }
 
-.App-header {
-    background-color: #0f0f10;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
+/* Vignette */
+.bg-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 30%, rgba(0, 0, 0, 0.7) 100%);
+  pointer-events: none;
+  z-index: 2;
 }
 
-.App-link {
-    color: #61dafb;
+/* Scan lines */
+.scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.03) 2px,
+    rgba(0, 0, 0, 0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 3;
 }
 
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+/* Title block */
+.title-block {
+  position: absolute;
+  top: 32px;
+  left: 32px;
+  z-index: 10;
+  animation: fadeSlideIn 1s ease-out;
+}
+
+/* HUD bottom left */
+.hud-bottom-left {
+  position: absolute;
+  bottom: 24px;
+  left: 32px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  animation: fadeSlideIn 1.2s ease-out;
+}
+
+/* Avatar viewport */
+.avatar-viewport {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+}
+
+/* ========================================
+   Slider custom styling for cyan theme
+   ======================================== */
+.slider-cyan [data-radix-collection-item] {
+  background: rgba(0, 243, 255, 0.9);
+  border-color: rgba(0, 243, 255, 0.5);
+}
+
+.slider-cyan [role="slider"] {
+  background: #0a1420;
+  border: 1.5px solid rgba(0, 243, 255, 0.6);
+  box-shadow: 0 0 8px rgba(0, 243, 255, 0.3);
+}
+
+.slider-cyan [role="slider"]:hover {
+  border-color: rgba(0, 243, 255, 0.9);
+  box-shadow: 0 0 14px rgba(0, 243, 255, 0.5);
+}
+
+.slider-cyan > span > span:first-child {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.slider-cyan > span > span:first-child > span {
+  background: rgba(0, 243, 255, 0.6);
+}
+
+/* ========================================
+   Animations
+   ======================================== */
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========================================
+   Font utility classes
+   ======================================== */
+.font-orbitron {
+  font-family: 'Orbitron', sans-serif;
+}
+
+.font-rajdhani {
+  font-family: 'Rajdhani', sans-serif;
+}
+
+/* ========================================
+   Responsive
+   ======================================== */
+@media (max-width: 640px) {
+  .title-block {
+    top: 16px;
+    left: 16px;
+  }
+  .hud-bottom-left {
+    bottom: 12px;
+    left: 16px;
+  }
 }
