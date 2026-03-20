@@ -1,122 +1,132 @@
 {
-  "project_name": "Holographic Avatar Component",
   "theme": "dark",
-  "design_philosophy": {
-    "identity": "E1: The Anti-AI Designer",
-    "core_principles": [
-      "Fusion over Imitation: Mix Sci-Fi HUD aesthetics with organic movement.",
-      "Emotion First: The avatar should feel 'alive' and 'calculating', not just a spinning ball.",
-      "Content is King: The holographic data visualization is the hero. All UI supports it.",
-      "Negative Space: Use deep black void to make the glow pop.",
-      "Contrast: High contrast between the neon hologram and the void background."
-    ],
-    "anti_patterns": [
-      "No generic purple/teal gradients (unless specifically holographic cyan).",
-      "No standard 'Material Design' cards.",
-      "No flat colors without noise or texture.",
-      "No opaque solid backgrounds for overlays."
-    ]
-  },
   "typography": {
-    "primary_font": "Orbitron",
-    "secondary_font": "Rajdhani",
-    "mono_font": "JetBrains Mono",
-    "google_fonts_url": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap",
-    "usage": {
-      "headings": "Orbitron, font-weight: 700, tracking-widest, uppercase",
-      "subheadings": "Rajdhani, font-weight: 600, tracking-wide",
-      "body": "Rajdhani, font-weight: 400",
-      "data_values": "JetBrains Mono, font-weight: 400, text-xs"
+    "headings": {
+      "fontFamily": "'Rajdhani', sans-serif",
+      "weights": ["500", "600", "700"],
+      "usage": "HUD labels, Panel titles, Mode names",
+      "import": "https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap"
+    },
+    "body": {
+      "fontFamily": "'JetBrains Mono', monospace",
+      "weights": ["400", "500", "700"],
+      "usage": "Chat text, Market data numbers, Terminal output, Logs",
+      "import": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap"
     }
   },
   "colors": {
-    "palette": {
-      "background": "#020408",
-      "surface": "rgba(10, 20, 30, 0.6)",
-      "primary": "#00F3FF",
-      "primary_glow": "#00A3FF",
-      "secondary": "#0066FF",
-      "accent": "#FFFFFF",
-      "danger": "#FF2A6D",
-      "success": "#05FFA1"
+    "base": {
+      "background": "#02040A",
+      "surface": "rgba(2, 4, 10, 0.65)",
+      "surfaceHover": "rgba(2, 4, 10, 0.85)",
+      "text": "#E2E8F0",
+      "textMuted": "#64748B"
     },
-    "gradients": {
-      "hologram": "linear-gradient(135deg, #00F3FF 0%, #0066FF 100%)",
-      "glass": "linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%)"
+    "primary": {
+      "cyan": "#00F0FF",
+      "cyanGlow": "rgba(0, 240, 255, 0.4)"
+    },
+    "modes": {
+      "Trading": "#39FF14",
+      "Chill": "#FF007F",
+      "Expert": "#FFB000",
+      "General": "#00F0FF",
+      "Dev": "#00FF41",
+      "Hacker": "#FF003C"
+    },
+    "borders": {
+      "default": "rgba(0, 240, 255, 0.2)",
+      "active": "rgba(0, 240, 255, 0.6)"
     }
   },
-  "layout": {
-    "grid_system": "The 'Bento' Grid - Mode A (Asymmetry).",
-    "spacing": "Generous. Use p-8, p-12 for containers. Gap-6 or Gap-8 for grid items.",
-    "alignment": "Optical alignment. Center the sphere, but offset the controls to the side or bottom-floating.",
-    "container_style": "Full viewport height (h-screen) for the immersive experience."
+  "visual enhancers": {
+    "scanlines": "Implement a CSS pseudo-element overlay covering the entire viewport with a repeating linear-gradient (1px black, 1px transparent) at 10% opacity.",
+    "vignette": "Use a radial-gradient from center (transparent) to edges (black) to keep focus on the central avatar.",
+    "hudBrackets": "Use 2px solid borders on the corners of major panels (e.g., top-left and bottom-right only) to create a targeting reticle aesthetic.",
+    "glowEffects": "Use custom Tailwind box-shadows (e.g., shadow-[0_0_15px_var(--mode-color)]) for active states."
   },
-  "components": {
-    "HolographicAvatar": {
-      "path": "/app/frontend/src/components/HolographicAvatar.js",
-      "description": "The core 3D component. Renders the sphere, particles, and glow.",
-      "props": [
-        "size (number): Radius of the sphere",
-        "color (string): Primary holographic color",
-        "particleCount (number): Number of floating particles",
-        "rotationSpeed (number): Speed of auto-rotation",
-        "glitchIntensity (number): Intensity of vertex displacement"
-      ],
-      "technical_requirements": [
-        "Use @react-three/fiber Canvas",
-        "Use @react-three/drei for OrbitControls, Sphere, Points",
-        "Custom ShaderMaterial for the sphere surface (wireframe + pulse)",
-        "Custom ShaderMaterial for particles (blink + float)",
-        "Use Simplex Noise (glsl-noise) for vertex displacement"
-      ]
-    },
-    "ControlPanel": {
-      "path": "/app/frontend/src/components/ControlPanel.js",
-      "description": "Floating glassmorphism panel to adjust avatar settings.",
-      "style": "Glassmorphic. Backdrop-blur-xl, border-white/10, bg-black/40.",
-      "elements": [
-        "Sliders for Rotation Speed, Glow Intensity, Particle Count",
-        "Color Picker (or preset swatches)",
-        "Toggle for 'Wireframe' vs 'Solid' mode"
-      ]
-    }
+  "component name": "EVE_HUD_Interface",
+  "component_path": "/app/frontend/src/components/ui/",
+  "grids": {
+    "mainLayout": "CSS Grid is not strictly required for the root; absolute positioning works best for HUDs. However, if used, employ a 12-column grid overlay where panels span specific columns (e.g., Left Tools col-span-3, Right Chat col-span-3, Center Avatar col-span-6)."
   },
-  "visual_enhancers": {
-    "glassmorphism": {
-      "classes": "backdrop-blur-xl bg-black/30 border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.3)]"
-    },
-    "neon_glow": {
-      "css": "box-shadow: 0 0 10px rgba(0, 243, 255, 0.5), 0 0 20px rgba(0, 243, 255, 0.3)"
-    },
-    "grid_background": {
-      "description": "Subtle vector grid in the background to give scale."
-    }
+  "layouts": {
+    "container": "h-screen w-screen overflow-hidden relative bg-[#02040A] text-slate-200 selection:bg-cyan-500/30",
+    "topBar": "absolute top-0 left-0 right-0 h-16 flex justify-between items-center px-8 z-40 border-b border-cyan-500/20 bg-black/40 backdrop-blur-md",
+    "leftPanel": "absolute left-6 top-24 bottom-24 w-[320px] z-40 flex flex-col gap-4 pointer-events-auto",
+    "rightPanel": "absolute right-6 top-24 bottom-24 w-[380px] z-40 flex flex-col gap-4 pointer-events-auto",
+    "bottomDock": "absolute bottom-6 left-1/2 -translate-x-1/2 z-40 flex gap-2 p-2 bg-black/60 backdrop-blur-xl border border-cyan-500/20 pointer-events-auto",
+    "center3D": "absolute inset-0 z-0 flex items-center justify-center pointer-events-none"
   },
   "motion": {
-    "strategy": "Ethereal & Fluid.",
-    "animations": [
-      "Sphere: Slow constant rotation + periodic pulse (sine wave).",
-      "Particles: Browninan motion / floating orbit around the sphere.",
-      "UI: Smooth fade-in on load (framer-motion). Hover states on controls."
+    "transitions": "Use specific properties (e.g., transition-[border-color,background-color,box-shadow,transform] duration-300 ease-out). Never use 'transition-all'.",
+    "hoverStates": "Translate active elements by -2px (Y) or 2px (X), increase border opacity, and trigger a drop-shadow glow.",
+    "entrance": "Staggered fade-in and slide-up for panel items to simulate HUD system boot-up.",
+    "framerMotion": "Utilize framer-motion for smooth entrance animations and layout shifts when switching modes."
+  },
+  "accessibility": {
+    "contrast": "Ensure text against the dark glass surfaces maintains a 4.5:1 ratio. The primary glow colors are decorative; vital text should be white or very light cyan.",
+    "focus": "Use focus:ring-1 focus:ring-cyan-500 focus:outline-none for all interactive elements.",
+    "testIds": "Mandatory data-testid attributes for all actionable items (e.g., data-testid='mode-switch-trading', data-testid='tool-item-1')."
+  },
+  "media": {
+    "icons": "lucide-react (stroke-width: 1.5, sharp aesthetic)",
+    "audio": "Ensure UI elements trigger subtle beep sounds on interaction (if sound is enabled)."
+  },
+  "3d libraries": {
+    "library": "Three.js / React Three Fiber (@react-three/fiber, @react-three/drei)",
+    "steps": [
+      "1. Keep the existing holographic Three.js avatar component.",
+      "2. Wrap the Avatar inside a full-screen absolute positioned Canvas with z-index 0.",
+      "3. Use <Environment preset='night'> or custom dark lighting so the sphere fits the moody HUD.",
+      "4. Ensure the container holding the HUD panels uses pointer-events-none, but the panels themselves use pointer-events-auto so clicks pass through to the 3D space where it is empty."
     ]
   },
-  "assets": {
-    "icons": "lucide-react (Settings, RotateCcw, Activity, Layers, Palette)",
-    "images": []
-  },
-  "universal_guidelines": [
-    "Do not use generic centered layouts. Use asymmetry.",
-    "Dark colors look good when used independently without gradients.",
-    "Use glass-morphism effects with backdrop filters.",
-    "Every interaction needs micro-animations.",
-    "Use 2-3x more spacing than feels comfortable."
+  "image urls": [
+    {
+      "url": "https://customer-assets.emergentagent.com/job_hologram-avatar/artifacts/04vohs7a_image.png",
+      "category": "reference",
+      "description": "The exact requested reference image for the layout and HUD element inspiration."
+    }
+  ],
+  "image_urls": [
+    {
+      "url": "https://customer-assets.emergentagent.com/job_hologram-avatar/artifacts/04vohs7a_image.png",
+      "category": "reference",
+      "description": "The exact requested reference image for the layout and HUD element inspiration."
+    }
   ],
   "instructions_to_main_agent": [
-    "1. Install dependencies: npm install three @react-three/fiber @react-three/drei lucide-react framer-motion clsx tailwind-merge",
-    "2. Configure Tailwind to include the new colors and fonts.",
-    "3. Create the `HolographicAvatar` component using Three.js shaders (vertex/fragment) for the 'tech' look.",
-    "4. Implement the `ControlPanel` using the glassmorphism style defined.",
-    "5. Assemble the demo in `App.js` with a dark background and the avatar centered.",
-    "6. Ensure the 'Fake Glow' effect is implemented via shader or fresnel material, NOT heavy post-processing (for performance)."
+    "Strictly adhere to the ELECTRIC & NEON aesthetic (Persona E1).",
+    "Do NOT use generic rounded borders. Keep them sharp `rounded-none` or at most `rounded-sm` (2px) to maintain a highly technical military/sci-fi HUD feel.",
+    "Implement a dynamic CSS variable system for the active Mode. When a user clicks 'Hacker', the primary accent color must globally shift from Cyan to Red.",
+    "Use CSS Grid and Absolute positioning to place the panels around the central 3D avatar space.",
+    "Add 'data-testid' to all buttons, tabs, inputs, and list items.",
+    "Build the Tool Panel as a highly technical, scannable accordion/list of 20 tools. It should look like a command center operations list.",
+    "Use 'JetBrains Mono' for all data, chat messages, and values. Use 'Rajdhani' for labels, headers, and mode names.",
+    "Never use pure white backgrounds or simple gradients. Stick to dark indigo/black with vibrant neon strokes and glassmorphism (backdrop-blur-xl + background opacity).",
+    "Add a subtle scanline overlay and vignette to complete the futuristic immersion.",
+    "Use pure HTML/Tailwind for the main layout instead of Shadcn Cards to allow for complex, overlapping, asymmetrical HUD designs."
+  ],
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": [
+    "You tend to converge toward generic, 'on distribution' outputs. In frontend design, this creates what users call the 'AI slop' aesthetic. Avoid this: make creative, distinctive frontends that surprise and delight.",
+    "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients.",
+    "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy.",
+    "Use glass-morphism effects with backdrop filters (12-24px blur).",
+    "You MUST NOT apply universal transition. Eg: `transition: all`. This results in breaking transforms. Always add transitions for specific interactive elements like button, input excluding transforms.",
+    "You MUST NOT center align the app container, ie do not add `.App { text-align: center; }` in the css file. This disrupts the human natural reading flow of text.",
+    "Always use modern button styles like pill-shaped, or sharp button with interaction animations & color relevant to the app style.",
+    "NEVER: use AI assistant Emoji characters like 🤖🧠💭💡🔮🎯📚🎭🎬🎪🎉🎊🎁🎀🎂🍰🎈🎨🎰💰💵💳🏦💎🪙💸🤑📊📈📉💹🔢🏆🥇 etc for icons.",
+    "Every interaction needs micro-animations - hover states, transitions, parallax effects, and entrance animations. Static = dead.",
+    "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap.",
+    "Subtle grain textures, noise overlays, custom cursors, selection states, and loading animations: separates good from extraordinary.",
+    "Main agent relies on these image URLs. Missing categories (especially sponsor logos) = main agent will use placeholder text which is FORBIDDEN.",
+    "Prioritize using pre-existing components from src/components/ui when applicable.",
+    "Create new components that match the style and conventions of existing components when needed.",
+    "Examine existing components to understand the project's component patterns before creating new ones.",
+    "Components MUST use named exports (export const ComponentName = ...).",
+    "Pages MUST use default exports (export default function PageName() {...}).",
+    "Use `sonner` for toasts. Sonner component are located in `/app/frontend/src/components/ui/sonner.tsx`."
   ]
 }
