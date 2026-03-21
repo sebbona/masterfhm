@@ -113,6 +113,8 @@ Affiche en temps réel:
 
 Données via CoinGecko (rafraîchissement automatique toutes les 60s).
 
+**Architecture extensible:** Voir `/app/backend/finance/README.md` pour ajouter d'autres providers (Yahoo Finance, Alpha Vantage, Binance, etc.).
+
 ### Sandbox Python 💻 (Onglet CODE)
 
 1. Écrivez du code Python dans l'éditeur

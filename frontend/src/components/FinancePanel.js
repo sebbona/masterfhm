@@ -186,7 +186,7 @@ export const FinancePanel = ({ mode }) => {
       {/* Footer */}
       <div className="px-4 py-2 border-t border-cyan-500/20 flex justify-between items-center">
         <span className="font-mono text-[9px] text-slate-500">
-          Source: CoinGecko
+          Provider: {cryptos[0]?.provider || 'CoinGecko'}
         </span>
         {lastUpdate && (
           <span className="font-mono text-[9px] text-slate-600">
