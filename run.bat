@@ -58,8 +58,19 @@ if not exist "venv" (
 
 call venv\Scripts\activate.bat
 
+echo      Mise a jour de pip...
+python -m pip install --upgrade pip --quiet
+
 echo      Installation des packages Python...
-pip install -r requirements.txt --quiet
+REM Installation avec l'URL speciale pour emergentintegrations
+pip install -r requirements.txt --extra-index-url https://d33sy5i8bnduwe.cloudfront.net/simple/ --quiet
+
+if errorlevel 1 (
+    echo [ATTENTION] Certains packages n'ont pas pu etre installes.
+    echo             Installation des packages essentiels...
+    pip install fastapi uvicorn motor python-dotenv pydantic httpx duckduckgo_search --quiet
+    pip install emergentintegrations --extra-index-url https://d33sy5i8bnduwe.cloudfront.net/simple/ --quiet
+)
 
 REM Vérifier le fichier .env
 if not exist ".env" (
@@ -72,6 +83,7 @@ if not exist ".env" (
     ) > .env
     echo.
     echo [ATTENTION] Editez backend\.env et ajoutez votre EMERGENT_LLM_KEY
+    echo             Obtenez votre cle sur: https://emergentagent.com (Profile - Universal Key)
     echo.
 )
 

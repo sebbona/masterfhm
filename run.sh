@@ -60,8 +60,18 @@ fi
 
 source venv/bin/activate
 
+echo "     Mise à jour de pip..."
+pip install --upgrade pip --quiet
+
 echo "     Installation des packages Python..."
-pip install -r requirements.txt --quiet
+# Installation avec l'URL spéciale pour emergentintegrations
+pip install -r requirements.txt --extra-index-url https://d33sy5i8bnduwe.cloudfront.net/simple/ --quiet 2>/dev/null
+
+if [ $? -ne 0 ]; then
+    echo -e "${YELLOW}     Certains packages n'ont pas pu être installés. Installation manuelle...${NC}"
+    pip install fastapi uvicorn motor python-dotenv pydantic httpx duckduckgo_search --quiet
+    pip install emergentintegrations --extra-index-url https://d33sy5i8bnduwe.cloudfront.net/simple/ --quiet
+fi
 
 # Vérifier le fichier .env
 if [ ! -f ".env" ]; then
@@ -74,6 +84,7 @@ EMERGENT_LLM_KEY=votre_cle_ici
 EOF
     echo ""
     echo -e "${YELLOW}[ATTENTION] Éditez backend/.env et ajoutez votre EMERGENT_LLM_KEY${NC}"
+    echo -e "${YELLOW}            Obtenez votre clé sur: https://emergentagent.com (Profile → Universal Key)${NC}"
     echo ""
 fi
 

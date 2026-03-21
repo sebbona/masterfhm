@@ -67,8 +67,8 @@ venv\Scripts\activate
 # Linux/Mac:
 source venv/bin/activate
 
-# Installer les dépendances
-pip install -r requirements.txt
+# Installer les dépendances (IMPORTANT: utilisez cette commande exacte)
+pip install -r requirements.txt --extra-index-url https://d33sy5i8bnduwe.cloudfront.net/simple/
 
 # Lancer le serveur
 uvicorn server:app --host 0.0.0.0 --port 8001 --reload
