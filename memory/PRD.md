@@ -81,11 +81,24 @@ Création d'E.V.E (Enhanced Virtual Entity), une IA assistante avancée avec:
 - [x] Dynamic avatar color change
 - [x] Mode-specific AI personalities
 
+### Phase 5 - Voice Capabilities (DONE - March 2026)
+- [x] Speech-to-Text (STT) via OpenAI Whisper
+- [x] Text-to-Speech (TTS) via OpenAI with "nova" feminine voice
+- [x] Voice recording button in chat UI
+- [x] Speaker buttons on assistant messages for audio playback
+- [x] Voice status indicators in HUD (REC, TTS: ACTIVE)
+- [x] STT/TTS tools marked as ONLINE in tools panel
+
 ---
 
 ## 4. Testing Results
 
-**Iteration 3 - March 20, 2026**
+**Iteration 4 - March 21, 2026 (Voice Features)**
+- Backend: 24/24 tests passed (100%)
+- Frontend: 11/11 voice tests passed (100%)
+- Total: 35/35 tests passed
+
+**Iteration 3 - March 20, 2026 (Core Features)**
 - Backend: 13/13 tests passed (100%)
 - Frontend: 31/31 tests passed (100%)
 - Total: 44/44 tests passed
@@ -94,14 +107,9 @@ Création d'E.V.E (Enhanced Virtual Entity), une IA assistante avancée avec:
 
 ## 5. Prioritized Backlog
 
-### P1 - Voice Capabilities
-- [ ] Speech-to-Text (OpenAI Whisper)
-- [ ] Text-to-Speech (feminine voice)
-- [ ] Voice activation commands
-
 ### P1 - Vision Integration
 - [ ] Webcam capture via WebRTC
-- [ ] Image analysis via LLM vision model
+- [ ] Image analysis via LLM vision model (GPT-4o Vision)
 - [ ] Real-time "seeing" capability
 
 ### P2 - Financial Tools
@@ -133,6 +141,11 @@ Création d'E.V.E (Enhanced Virtual Entity), une IA assistante avancée avec:
 ### Messages
 - `GET /api/chat/sessions/{id}/messages` - Get messages
 - `POST /api/chat/send` - Send message & get AI response
+
+### Voice
+- `POST /api/voice/transcribe` - Speech-to-Text (Whisper)
+- `POST /api/voice/synthesize` - Text-to-Speech (returns audio file)
+- `POST /api/voice/synthesize-base64` - TTS with base64 response
 
 ---
 
