@@ -68,7 +68,9 @@ async def get_status_checks():
 
 # Import and include chat routes
 from routes.chat import router as chat_router
+from routes.voice import router as voice_router
 api_router.include_router(chat_router)
+api_router.include_router(voice_router)
 
 # Include the router in the main app
 app.include_router(api_router)

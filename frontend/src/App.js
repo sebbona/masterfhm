@@ -14,6 +14,7 @@ import { ToolsPanel } from '@/components/ToolsPanel';
 import { StatusBar } from '@/components/StatusBar';
 import { SessionPanel } from '@/components/SessionPanel';
 import { useAudioAnalyzer } from '@/hooks/useAudioAnalyzer';
+import { useVoice } from '@/hooks/useVoice';
 
 // Services
 import * as api from '@/services/api';
@@ -37,6 +38,7 @@ function App() {
 
   // Audio
   const audioAnalyzer = useAudioAnalyzer();
+  const voice = useVoice();
   const modeColor = getModeColor(mode);
 
   // Load sessions on mount
@@ -326,6 +328,7 @@ function App() {
                     isLoading={isLoading}
                     mode={mode}
                     sessionId={currentSessionId}
+                    voice={voice}
                   />
                 </div>
               </div>
@@ -361,6 +364,7 @@ function App() {
                 isLoading={isLoading}
                 mode={mode}
                 sessionId={currentSessionId}
+                voice={voice}
               />
             </div>
           </motion.div>
@@ -387,9 +391,28 @@ function App() {
               </span>
             </span>
           )}
+          {voice.isRecording && (
+            <span className="flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full animate-pulse bg-red-500" />
+              <span className="font-mono text-[10px] text-red-400">
+                REC
+              </span>
+            </span>
+          )}
+          {voice.isSpeaking && (
+            <span className="flex items-center gap-1.5">
+              <span 
+                className="w-1.5 h-1.5 rounded-full animate-pulse"
+                style={{ backgroundColor: modeColor }}
+              />
+              <span className="font-mono text-[10px]" style={{ color: modeColor }}>
+                TTS: ACTIVE
+              </span>
+            </span>
+          )}
         </div>
         <div className="font-mono text-[10px] text-slate-600">
-          E.V.E v1.0.0 • EMERGENT LABS
+          E.V.E v1.1.0 • VOICE ENABLED • EMERGENT LABS
         </div>
       </footer>
     </div>
