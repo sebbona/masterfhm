@@ -1,0 +1,49 @@
+{
+  "summary": "Voice features (STT & TTS) testing completed. All 35 tests passed (24 backend + 11 frontend voice tests). Voice API endpoints working correctly, UI components properly integrated.",
+  "mode": "update",
+  "baseline_commit": "2910ae55a4ab74c676712dfc9d36132d32d1500f",
+  "head_commit": "6f32a8a6371e8e9a01404275fc4f4d4507ed3895",
+  "specs_created": [
+    "/app/tests/e2e/voice-features.spec.ts",
+    "/app/backend/tests/test_voice.py"
+  ],
+  "specs_updated": [],
+  "quarantined_tests": [],
+  "test_report_links": [
+    "/app/backend/tests/test_voice.py",
+    "/app/backend/tests/test_api.py",
+    "/app/test_reports/pytest/pytest_results.xml",
+    "/app/tests/e2e/voice-features.spec.ts"
+  ],
+  "regression_results": {
+    "total_specs": 35,
+    "passed": 35,
+    "failed": 0,
+    "skipped": 0
+  },
+  "issues": [],
+  "action_items": [],
+  "updated_files": [
+    "/app/tests/e2e/voice-features.spec.ts",
+    "/app/backend/tests/test_voice.py"
+  ],
+  "test_results": {
+    "backend": "100% (24/24 passed)",
+    "frontend": "100% (11/11 voice tests passed)"
+  },
+  "seed_data_creation": "Test sessions created and cleaned up automatically via pytest fixtures",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Voice features fully tested. Backend voice endpoints (/api/voice/transcribe, /api/voice/synthesize, /api/voice/synthesize-base64) all working. Frontend voice UI (mic button, speaker buttons on messages, STT/TTS tools in panel) all verified. Existing core-flows and mode-switch tests still passing.",
+  "features_tested": {
+    "tts_synthesize_endpoint": "PASS - Returns audio for valid text, validates empty/long text",
+    "tts_synthesize_base64_endpoint": "PASS - Returns base64 encoded audio",
+    "stt_transcribe_endpoint": "PASS - Requires file upload, handles validation",
+    "voice_recording_button": "PASS - Visible in chat panel, enabled with active session",
+    "speaker_button_on_messages": "PASS - Appears on hover over assistant messages",
+    "stt_tool_status": "PASS - Shows ONLINE with Whisper description",
+    "tts_tool_status": "PASS - Shows ONLINE with Nova Voice description",
+    "voice_enabled_indicator": "PASS - Shows VOICE ENABLED in status bar",
+    "voice_hint_text": "PASS - Shows 'Clic micro pour message vocal' hint"
+  }
+}
