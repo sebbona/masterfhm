@@ -1,140 +1,329 @@
 /* ========================================
-   Holographic Avatar - Demo Page Styles
+   E.V.E - Enhanced Virtual Entity
+   HUD Interface Styles
    ======================================== */
 
-.app-root {
-  position: relative;
+/* CSS Variables */
+:root {
+  --eve-bg: #02040A;
+  --eve-surface: rgba(2, 4, 10, 0.65);
+  --eve-border: rgba(0, 240, 255, 0.2);
+  --eve-text: #E2E8F0;
+  --eve-text-muted: #64748B;
+  --eve-cyan: #00F0FF;
+  --eve-cyan-glow: rgba(0, 240, 255, 0.4);
+  --mode-color: #00F0FF;
+}
+
+/* Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+.font-rajdhani {
+  font-family: 'Rajdhani', sans-serif;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Root Container */
+.eve-root {
+  position: fixed;
+  inset: 0;
   width: 100vw;
   height: 100vh;
   overflow: hidden;
-  background: #020408;
+  background: var(--eve-bg);
+  color: var(--eve-text);
+  font-family: 'JetBrains Mono', monospace;
 }
 
-/* Subtle grid background */
-.bg-grid {
+/* Background Effects */
+.eve-bg-grid {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(0, 243, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 243, 255, 0.025) 1px, transparent 1px);
-  background-size: 50px 50px;
+    linear-gradient(rgba(0, 240, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.02) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.eve-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 80% 80% at center,
+    transparent 20%,
+    rgba(0, 0, 0, 0.4) 60%,
+    rgba(0, 0, 0, 0.8) 100%
+  );
   pointer-events: none;
   z-index: 1;
 }
 
-/* Vignette */
-.bg-vignette {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse at center, transparent 30%, rgba(0, 0, 0, 0.7) 100%);
-  pointer-events: none;
-  z-index: 2;
-}
-
-/* Scan lines */
-.scanlines {
+.eve-scanlines {
   position: absolute;
   inset: 0;
   background: repeating-linear-gradient(
     0deg,
     transparent,
     transparent 2px,
-    rgba(0, 0, 0, 0.03) 2px,
-    rgba(0, 0, 0, 0.03) 4px
+    rgba(0, 0, 0, 0.015) 2px,
+    rgba(0, 0, 0, 0.015) 4px
   );
   pointer-events: none;
-  z-index: 3;
+  z-index: 50;
+  opacity: 0.8;
 }
 
-/* Title block */
-.title-block {
+/* Top Bar */
+.eve-top-bar {
   position: absolute;
-  top: 32px;
-  left: 32px;
-  z-index: 10;
-  animation: fadeSlideIn 1s ease-out;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 56px;
+  z-index: 40;
+  border-bottom: 1px solid var(--eve-border);
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(12px);
 }
 
-/* HUD bottom left */
-.hud-bottom-left {
+/* Mode Bar */
+.eve-mode-bar {
   position: absolute;
-  bottom: 24px;
-  left: 32px;
-  z-index: 10;
+  top: 56px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 40;
+  padding: 12px;
   display: flex;
   align-items: center;
-  animation: fadeSlideIn 1.2s ease-out;
+  gap: 12px;
 }
 
-/* Avatar viewport */
-.avatar-viewport {
+/* Main Content */
+.eve-main {
+  position: absolute;
+  top: 56px;
+  left: 0;
+  right: 0;
+  bottom: 40px;
+  display: flex;
+  z-index: 10;
+}
+
+/* Left Panel */
+.eve-left-panel {
+  position: absolute;
+  left: 16px;
+  top: 80px;
+  bottom: 16px;
+  width: 280px;
+  z-index: 30;
+  flex-direction: column;
+  pointer-events: auto;
+}
+
+/* Right Panel */
+.eve-right-panel {
+  position: absolute;
+  right: 16px;
+  top: 80px;
+  bottom: 16px;
+  width: 380px;
+  z-index: 30;
+  flex-direction: column;
+  pointer-events: auto;
+}
+
+/* Center Area */
+.eve-center {
   position: absolute;
   inset: 0;
   z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
 }
 
-/* ========================================
-   Slider custom styling for cyan theme
-   ======================================== */
-.slider-cyan [data-radix-collection-item] {
-  background: rgba(0, 243, 255, 0.9);
-  border-color: rgba(0, 243, 255, 0.5);
+/* Avatar Controls */
+.eve-avatar-controls {
+  position: absolute;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 20;
+  pointer-events: auto;
 }
 
-.slider-cyan [role="slider"] {
-  background: #0a1420;
-  border: 1.5px solid rgba(0, 243, 255, 0.6);
-  box-shadow: 0 0 8px rgba(0, 243, 255, 0.3);
+.eve-control-btn {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(100, 116, 139, 0.3);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
 }
 
-.slider-cyan [role="slider"]:hover {
-  border-color: rgba(0, 243, 255, 0.9);
-  box-shadow: 0 0 14px rgba(0, 243, 255, 0.5);
+.eve-control-btn:hover {
+  background: rgba(0, 0, 0, 0.8);
+  border-color: var(--mode-color);
 }
 
-.slider-cyan > span > span:first-child {
-  background: rgba(255, 255, 255, 0.08);
+/* Panel Toggles */
+.eve-panel-toggle {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 35;
+  width: 24px;
+  height: 48px;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--eve-border);
+  color: var(--eve-text-muted);
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
 }
 
-.slider-cyan > span > span:first-child > span {
-  background: rgba(0, 243, 255, 0.6);
+.eve-panel-toggle:hover {
+  color: var(--eve-cyan);
+  border-color: var(--eve-cyan);
 }
 
-/* ========================================
-   Animations
-   ======================================== */
-@keyframes fadeSlideIn {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
+.eve-panel-toggle-left {
+  left: 300px;
+  border-radius: 0 2px 2px 0;
+  border-left: none;
+}
+
+.eve-panel-toggle-right {
+  right: 400px;
+  border-radius: 2px 0 0 2px;
+  border-right: none;
+}
+
+/* Welcome */
+.eve-welcome {
+  position: absolute;
+  text-align: center;
+  pointer-events: auto;
+  padding: 32px;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--eve-border);
+  border-radius: 2px;
+}
+
+/* Bottom HUD */
+.eve-bottom-hud {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40px;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  border-top: 1px solid var(--eve-border);
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(12px);
+}
+
+/* Mobile Overlay */
+.eve-mobile-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(0, 0, 0, 0.95);
+  display: flex;
+  flex-direction: column;
+  padding: 70px 16px 16px;
+  gap: 16px;
+}
+
+.eve-mobile-panel {
+  height: 200px;
+}
+
+.eve-mobile-chat {
+  flex: 1;
+  min-height: 0;
+}
+
+/* Scrollbar */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 4px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgba(0, 240, 255, 0.2);
+  border-radius: 2px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 240, 255, 0.4);
+}
+
+/* Animations */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 10px var(--mode-color);
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  50% {
+    box-shadow: 0 0 20px var(--mode-color), 0 0 30px var(--mode-color);
   }
 }
 
-/* ========================================
-   Font utility classes
-   ======================================== */
-.font-orbitron {
-  font-family: 'Orbitron', sans-serif;
+/* Responsive */
+@media (max-width: 1024px) {
+  .eve-left-panel,
+  .eve-right-panel,
+  .eve-panel-toggle {
+    display: none !important;
+  }
+  
+  .eve-avatar-controls {
+    bottom: 80px;
+  }
 }
 
-.font-rajdhani {
-  font-family: 'Rajdhani', sans-serif;
-}
-
-/* ========================================
-   Responsive
-   ======================================== */
 @media (max-width: 640px) {
-  .title-block {
-    top: 16px;
-    left: 16px;
+  .eve-top-bar {
+    height: 48px;
   }
-  .hud-bottom-left {
-    bottom: 12px;
-    left: 16px;
+  
+  .eve-mode-bar {
+    top: 48px;
+    padding: 8px;
+  }
+  
+  .eve-main {
+    top: 48px;
+    bottom: 32px;
+  }
+  
+  .eve-bottom-hud {
+    height: 32px;
+    padding: 0 12px;
   }
 }
