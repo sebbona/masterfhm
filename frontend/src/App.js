@@ -13,6 +13,9 @@ import { ChatPanel } from '@/components/ChatPanel';
 import { ToolsPanel } from '@/components/ToolsPanel';
 import { StatusBar } from '@/components/StatusBar';
 import { SessionPanel } from '@/components/SessionPanel';
+import { VisionPanel } from '@/components/VisionPanel';
+import { FinancePanel } from '@/components/FinancePanel';
+import { CodePanel } from '@/components/CodePanel';
 import { useAudioAnalyzer } from '@/hooks/useAudioAnalyzer';
 import { useVoice } from '@/hooks/useVoice';
 
@@ -22,7 +25,7 @@ import * as api from '@/services/api';
 // Icons
 import { 
   ChevronLeft, ChevronRight, Volume2, VolumeX, Mic, MicOff,
-  Menu, X, Settings
+  Menu, X, Settings, MessageSquare, Eye, TrendingUp, Code
 } from 'lucide-react';
 
 function App() {
@@ -35,6 +38,8 @@ function App() {
   const [leftPanelOpen, setLeftPanelOpen] = useState(true);
   const [rightPanelOpen, setRightPanelOpen] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [leftTab, setLeftTab] = useState('tools'); // tools, vision, finance, code
+  const [rightTab, setRightTab] = useState('chat'); // chat, sessions
 
   // Audio
   const audioAnalyzer = useAudioAnalyzer();
@@ -194,7 +199,7 @@ function App() {
 
       {/* Main Content Area */}
       <main className="eve-main">
-        {/* Left Panel - Tools */}
+        {/* Left Panel - Tools/Vision/Finance/Code */}
         <AnimatePresence mode="wait">
           {leftPanelOpen && (
             <motion.aside
@@ -204,7 +209,40 @@ function App() {
               className="eve-left-panel hidden lg:flex"
               data-testid="eve-left-panel"
             >
-              <ToolsPanel mode={mode} />
+              <div className="h-full flex flex-col">
+                {/* Tabs */}
+                <div className="flex border-b border-cyan-500/20 bg-black/30">
+                  {[
+                    { id: 'tools', icon: Settings, label: 'OUTILS' },
+                    { id: 'vision', icon: Eye, label: 'VISION' },
+                    { id: 'finance', icon: TrendingUp, label: 'MARCHÉS' },
+                    { id: 'code', icon: Code, label: 'CODE' },
+                  ].map(tab => (
+                    <button
+                      key={tab.id}
+                      onClick={() => setLeftTab(tab.id)}
+                      className={`flex-1 py-2 px-2 flex items-center justify-center gap-1.5 
+                        font-rajdhani text-[10px] font-semibold tracking-wider transition-colors
+                        ${leftTab === tab.id 
+                          ? 'text-cyan-400 border-b-2 border-cyan-400' 
+                          : 'text-slate-500 hover:text-slate-300'
+                        }`}
+                      data-testid={`left-tab-${tab.id}`}
+                    >
+                      <tab.icon size={12} />
+                      <span className="hidden xl:inline">{tab.label}</span>
+                    </button>
+                  ))}
+                </div>
+                
+                {/* Tab Content */}
+                <div className="flex-1 min-h-0">
+                  {leftTab === 'tools' && <ToolsPanel mode={mode} />}
+                  {leftTab === 'vision' && <VisionPanel mode={mode} />}
+                  {leftTab === 'finance' && <FinancePanel mode={mode} />}
+                  {leftTab === 'code' && <CodePanel mode={mode} />}
+                </div>
+              </div>
             </motion.aside>
           )}
         </AnimatePresence>
@@ -412,7 +450,7 @@ function App() {
           )}
         </div>
         <div className="font-mono text-[10px] text-slate-600">
-          E.V.E v1.1.0 • VOICE ENABLED • EMERGENT LABS
+          E.V.E v1.2.0 • FULL SYSTEM • EMERGENT LABS
         </div>
       </footer>
     </div>

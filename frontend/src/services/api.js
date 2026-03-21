@@ -69,3 +69,65 @@ export async function updateSessionMode(sessionId, mode) {
   if (!res.ok) throw new Error("Failed to update mode");
   return res.json();
 }
+
+// ============================================================
+// Vision
+// ============================================================
+
+export async function analyzeImage(imageBase64, prompt, mode = "General") {
+  const res = await fetch(`${API_URL}/api/vision/analyze`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ image_base64: imageBase64, prompt, mode })
+  });
+  if (!res.ok) throw new Error("Failed to analyze image");
+  return res.json();
+}
+
+// ============================================================
+// Finance
+// ============================================================
+
+export async function getCryptoQuote(symbol) {
+  const res = await fetch(`${API_URL}/api/finance/crypto/${symbol}`);
+  if (!res.ok) throw new Error("Failed to fetch crypto quote");
+  return res.json();
+}
+
+export async function getTopCryptos(limit = 10) {
+  const res = await fetch(`${API_URL}/api/finance/crypto/top/${limit}`);
+  if (!res.ok) throw new Error("Failed to fetch top cryptos");
+  return res.json();
+}
+
+export async function getTrendingCryptos() {
+  const res = await fetch(`${API_URL}/api/finance/trending`);
+  if (!res.ok) throw new Error("Failed to fetch trending");
+  return res.json();
+}
+
+export async function getGlobalMarket() {
+  const res = await fetch(`${API_URL}/api/finance/global`);
+  if (!res.ok) throw new Error("Failed to fetch global market");
+  return res.json();
+}
+
+// ============================================================
+// Code Execution
+// ============================================================
+
+export async function executeCode(code, language = "python", timeout = 10) {
+  const res = await fetch(`${API_URL}/api/code/execute`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ code, language, timeout })
+  });
+  if (!res.ok) throw new Error("Failed to execute code");
+  return res.json();
+}
+
+export async function getCodeExamples() {
+  const res = await fetch(`${API_URL}/api/code/examples`);
+  if (!res.ok) throw new Error("Failed to fetch examples");
+  return res.json();
+}
