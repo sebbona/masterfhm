@@ -8,7 +8,7 @@
 ### Option 1: Via l'URL de Prévisualisation (Actuel)
 L'application est déjà déployée et accessible à:
 ```
-https://eve-command-center.preview.emergentagent.com
+https://eve-ai-hub.preview.emergentagent.com
 ```
 
 ### Option 2: Lancement Local (Après Export)

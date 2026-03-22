@@ -8,6 +8,7 @@ import '@/App.css';
 
 // Components
 import { HolographicAvatar } from '@/components/HolographicAvatar';
+import { MetaHumanAvatar } from '@/components/MetaHumanAvatar';
 import { ModeSwitch, getModeColor } from '@/components/ModeSwitch';
 import { ChatPanel } from '@/components/ChatPanel';
 import { ToolsPanel } from '@/components/ToolsPanel';
@@ -16,6 +17,12 @@ import { SessionPanel } from '@/components/SessionPanel';
 import { VisionPanel } from '@/components/VisionPanel';
 import { FinancePanel } from '@/components/FinancePanel';
 import { CodePanel } from '@/components/CodePanel';
+import { HackerPanel } from '@/components/HackerPanel';
+import { TradingPanel } from '@/components/TradingPanel';
+import { CreativePanel } from '@/components/CreativePanel';
+import { AgentsPanel } from '@/components/AgentsPanel';
+import { MemoryPanel } from '@/components/MemoryPanel';
+import { SpotifyPanel } from '@/components/SpotifyPanel';
 import { useAudioAnalyzer } from '@/hooks/useAudioAnalyzer';
 import { useVoice } from '@/hooks/useVoice';
 
@@ -25,7 +32,8 @@ import * as api from '@/services/api';
 // Icons
 import { 
   ChevronLeft, ChevronRight, Volume2, VolumeX, Mic, MicOff,
-  Menu, X, Settings, MessageSquare, Eye, TrendingUp, Code
+  Menu, X, Settings, MessageSquare, Eye, TrendingUp, Code,
+  Shield, Palette, Users, Brain, Music, User
 } from 'lucide-react';
 
 function App() {
@@ -38,8 +46,9 @@ function App() {
   const [leftPanelOpen, setLeftPanelOpen] = useState(true);
   const [rightPanelOpen, setRightPanelOpen] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [leftTab, setLeftTab] = useState('tools'); // tools, vision, finance, code
+  const [leftTab, setLeftTab] = useState('tools'); // tools, vision, finance, code, hacker, trading, creative, agents, memory, spotify
   const [rightTab, setRightTab] = useState('chat'); // chat, sessions
+  const [avatarMode, setAvatarMode] = useState('metahuman'); // 'holographic' or 'metahuman'
 
   // Audio
   const audioAnalyzer = useAudioAnalyzer();
@@ -210,29 +219,58 @@ function App() {
               data-testid="eve-left-panel"
             >
               <div className="h-full flex flex-col">
-                {/* Tabs */}
-                <div className="flex border-b border-cyan-500/20 bg-black/30">
-                  {[
-                    { id: 'tools', icon: Settings, label: 'OUTILS' },
-                    { id: 'vision', icon: Eye, label: 'VISION' },
-                    { id: 'finance', icon: TrendingUp, label: 'MARCHÉS' },
-                    { id: 'code', icon: Code, label: 'CODE' },
-                  ].map(tab => (
-                    <button
-                      key={tab.id}
-                      onClick={() => setLeftTab(tab.id)}
-                      className={`flex-1 py-2 px-2 flex items-center justify-center gap-1.5 
-                        font-rajdhani text-[10px] font-semibold tracking-wider transition-colors
-                        ${leftTab === tab.id 
-                          ? 'text-cyan-400 border-b-2 border-cyan-400' 
-                          : 'text-slate-500 hover:text-slate-300'
-                        }`}
-                      data-testid={`left-tab-${tab.id}`}
-                    >
-                      <tab.icon size={12} />
-                      <span className="hidden xl:inline">{tab.label}</span>
-                    </button>
-                  ))}
+                {/* Tabs - Two rows */}
+                <div className="border-b border-cyan-500/20 bg-black/30">
+                  {/* Row 1 */}
+                  <div className="flex">
+                    {[
+                      { id: 'tools', icon: Settings, label: 'OUTILS' },
+                      { id: 'vision', icon: Eye, label: 'VISION' },
+                      { id: 'finance', icon: TrendingUp, label: 'MARCHÉS' },
+                      { id: 'code', icon: Code, label: 'CODE' },
+                      { id: 'hacker', icon: Shield, label: 'HACK' },
+                    ].map(tab => (
+                      <button
+                        key={tab.id}
+                        onClick={() => setLeftTab(tab.id)}
+                        className={`flex-1 py-2 px-1 flex items-center justify-center gap-1 
+                          font-rajdhani text-[9px] font-semibold tracking-wider transition-colors
+                          ${leftTab === tab.id 
+                            ? 'text-cyan-400 border-b-2 border-cyan-400' 
+                            : 'text-slate-500 hover:text-slate-300'
+                          }`}
+                        data-testid={`left-tab-${tab.id}`}
+                      >
+                        <tab.icon size={11} />
+                        <span className="hidden xl:inline">{tab.label}</span>
+                      </button>
+                    ))}
+                  </div>
+                  {/* Row 2 */}
+                  <div className="flex">
+                    {[
+                      { id: 'trading', icon: TrendingUp, label: 'TRADING' },
+                      { id: 'creative', icon: Palette, label: 'CRÉATIF' },
+                      { id: 'agents', icon: Users, label: 'AGENTS' },
+                      { id: 'memory', icon: Brain, label: 'MÉMOIRE' },
+                      { id: 'spotify', icon: Music, label: 'MUSIC' },
+                    ].map(tab => (
+                      <button
+                        key={tab.id}
+                        onClick={() => setLeftTab(tab.id)}
+                        className={`flex-1 py-2 px-1 flex items-center justify-center gap-1 
+                          font-rajdhani text-[9px] font-semibold tracking-wider transition-colors
+                          ${leftTab === tab.id 
+                            ? 'text-cyan-400 border-b-2 border-cyan-400' 
+                            : 'text-slate-500 hover:text-slate-300'
+                          }`}
+                        data-testid={`left-tab-${tab.id}`}
+                      >
+                        <tab.icon size={11} />
+                        <span className="hidden xl:inline">{tab.label}</span>
+                      </button>
+                    ))}
+                  </div>
                 </div>
                 
                 {/* Tab Content */}
@@ -241,6 +279,12 @@ function App() {
                   {leftTab === 'vision' && <VisionPanel mode={mode} />}
                   {leftTab === 'finance' && <FinancePanel mode={mode} />}
                   {leftTab === 'code' && <CodePanel mode={mode} />}
+                  {leftTab === 'hacker' && <HackerPanel mode={mode} />}
+                  {leftTab === 'trading' && <TradingPanel mode={mode} />}
+                  {leftTab === 'creative' && <CreativePanel mode={mode} />}
+                  {leftTab === 'agents' && <AgentsPanel mode={mode} />}
+                  {leftTab === 'memory' && <MemoryPanel mode={mode} />}
+                  {leftTab === 'spotify' && <SpotifyPanel mode={mode} />}
                 </div>
               </div>
             </motion.aside>
@@ -258,16 +302,50 @@ function App() {
 
         {/* Center - 3D Avatar */}
         <div className="eve-center" data-testid="eve-center">
-          <HolographicAvatar
-            size={1.8}
-            color={modeColor}
-            particleCount={350}
-            rotationSpeed={0.25}
-            glowIntensity={1.6}
-            displacementScale={0.12}
-            wireframe={true}
-            audioDataRef={audioAnalyzer.audioDataRef}
-          />
+          {/* Avatar Mode Toggle */}
+          <div className="absolute bottom-24 left-1/2 -translate-x-1/2 z-10 flex gap-1 bg-black/50 backdrop-blur-sm rounded-full p-1">
+            <button
+              onClick={() => setAvatarMode('metahuman')}
+              className={`px-3 py-1 rounded-full text-[9px] font-semibold tracking-wider transition-all
+                ${avatarMode === 'metahuman' 
+                  ? 'bg-cyan-500/30 text-cyan-400' 
+                  : 'text-slate-500 hover:text-slate-300'}`}
+              data-testid="avatar-mode-metahuman"
+            >
+              <User size={12} className="inline mr-1" />
+              METAHUMAN
+            </button>
+            <button
+              onClick={() => setAvatarMode('holographic')}
+              className={`px-3 py-1 rounded-full text-[9px] font-semibold tracking-wider transition-all
+                ${avatarMode === 'holographic' 
+                  ? 'bg-cyan-500/30 text-cyan-400' 
+                  : 'text-slate-500 hover:text-slate-300'}`}
+              data-testid="avatar-mode-holographic"
+            >
+              HOLOGRAM
+            </button>
+          </div>
+
+          {avatarMode === 'metahuman' ? (
+            <MetaHumanAvatar
+              color={modeColor}
+              skinTone="#e0b8a0"
+              audioDataRef={audioAnalyzer.audioDataRef}
+              isSpeaking={voice.isSpeaking}
+            />
+          ) : (
+            <HolographicAvatar
+              size={1.8}
+              color={modeColor}
+              particleCount={350}
+              rotationSpeed={0.25}
+              glowIntensity={1.6}
+              displacementScale={0.12}
+              wireframe={true}
+              audioDataRef={audioAnalyzer.audioDataRef}
+            />
+          )}
 
           {/* Avatar Controls */}
           <div className="eve-avatar-controls" data-testid="eve-avatar-controls">
@@ -450,7 +528,7 @@ function App() {
           )}
         </div>
         <div className="font-mono text-[10px] text-slate-600">
-          E.V.E v1.2.0 • FULL SYSTEM • EMERGENT LABS
+          E.V.E v2.0.0 • MEGA UPGRADES • EMERGENT LABS
         </div>
       </footer>
     </div>

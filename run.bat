@@ -34,10 +34,10 @@ pip install fastapi uvicorn motor python-dotenv pydantic httpx duckduckgo-search
 pip install emergentintegrations --extra-index-url https://d33sy5i8bnduwe.cloudfront.net/simple/
 
 if not exist .env (
-    echo MONGO_URL=mongodb://localhost:27017>.env
-    echo DB_NAME=eve_database>>.env
-    echo CORS_ORIGINS=*>>.env
-    echo EMERGENT_LLM_KEY=votre_cle_ici>>.env
+    echo MONGO_URL=mongodb://localhost:27017> .env
+    echo DB_NAME=eve_database>> .env
+    echo CORS_ORIGINS=*>> .env
+    echo EMERGENT_LLM_KEY=votre_cle_ici>> .env
 )
 
 cd ..

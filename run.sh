@@ -77,9 +77,9 @@ fi
 if [ ! -f ".env" ]; then
     echo "     Création du fichier .env..."
     cat > .env << EOF
-MONGO_URL="mongodb://localhost:27017"
-DB_NAME="eve_database"
-CORS_ORIGINS="*"
+MONGO_URL=mongodb://localhost:27017
+DB_NAME=eve_database
+CORS_ORIGINS=*
 EMERGENT_LLM_KEY=votre_cle_ici
 EOF
     echo ""

@@ -11,7 +11,7 @@ export default defineConfig({
     ['json', { outputFile: '/root/.emergent/automation_output/20260321_004622/results.json' }],
   ],
   use: {
-    baseURL: 'https://eve-command-center.preview.emergentagent.com',
+    baseURL: 'https://eve-ai-hub.preview.emergentagent.com',
     screenshot: 'only-on-failure',
     trace: 'off',
     headless: true,
