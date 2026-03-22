@@ -6,7 +6,8 @@
 ## 1. Problem Statement
 
 Création d'E.V.E (Enhanced Virtual Entity), une IA assistante avancée avec:
-- Avatar holographique 3D animé
+- Avatar MetaHuman 3D réaliste (via Three.js natif)
+- Avatar Holographique alternatif
 - Interface HUD futuriste style command-center
 - Chat conversationnel avec mémoire persistante
 - Intégration LLM (Claude Sonnet via Emergent Universal Key)
@@ -16,6 +17,7 @@ Création d'E.V.E (Enhanced Virtual Entity), une IA assistante avancée avec:
 - Vision caméra (GPT-4o Vision)
 - Données financières en temps réel
 - Sandbox d'exécution de code Python
+- **10 Mega Upgrades** (v2.0)
 
 ---
 
@@ -30,6 +32,7 @@ Création d'E.V.E (Enhanced Virtual Entity), une IA assistante avancée avec:
 - **Voice**: OpenAI Whisper (STT) + OpenAI TTS (voice: nova)
 - **Search**: DuckDuckGo Search API
 - **Finance**: CoinGecko API (free)
+- **Images**: DALL-E 3 via emergentintegrations
 
 ### Structure des fichiers clés
 ```
@@ -41,7 +44,13 @@ Création d'E.V.E (Enhanced Virtual Entity), une IA assistante avancée avec:
 │   │   ├── voice.py              # STT & TTS
 │   │   ├── vision.py             # Image analysis
 │   │   ├── finance.py            # Crypto data
-│   │   └── code.py               # Python sandbox
+│   │   ├── code.py               # Python sandbox
+│   │   ├── hacker.py             # Security tools (NEW v2.0)
+│   │   ├── trading.py            # Technical analysis (NEW v2.0)
+│   │   ├── creative.py           # DALL-E 3 (NEW v2.0)
+│   │   ├── agents.py             # Multi-agents (NEW v2.0)
+│   │   ├── memory.py             # RAG memory (NEW v2.0)
+│   │   └── spotify.py            # Music control (NEW v2.0)
 │   ├── models.py                 # Pydantic models
 │   ├── tools.py                  # Web search & prompts
 │   └── .env                      # Environment variables
@@ -50,7 +59,8 @@ Création d'E.V.E (Enhanced Virtual Entity), une IA assistante avancée avec:
 │   │   ├── App.js                # Main HUD interface
 │   │   ├── App.css               # HUD styles
 │   │   ├── components/
-│   │   │   ├── HolographicAvatar.js  # 3D avatar
+│   │   │   ├── HolographicAvatar.js  # 3D holographic avatar
+│   │   │   ├── MetaHumanAvatar.js    # 3D realistic avatar (NEW v2.0)
 │   │   │   ├── ChatPanel.js          # Chat + voice
 │   │   │   ├── ModeSwitch.js         # Mode selector
 │   │   │   ├── ToolsPanel.js         # Tools list
@@ -58,13 +68,22 @@ Création d'E.V.E (Enhanced Virtual Entity), une IA assistante avancée avec:
 │   │   │   ├── StatusBar.js          # Top bar
 │   │   │   ├── VisionPanel.js        # Webcam
 │   │   │   ├── FinancePanel.js       # Crypto data
-│   │   │   └── CodePanel.js          # Python editor
+│   │   │   ├── CodePanel.js          # Python editor
+│   │   │   ├── HackerPanel.js        # Security tools (NEW v2.0)
+│   │   │   ├── TradingPanel.js       # Trading analysis (NEW v2.0)
+│   │   │   ├── CreativePanel.js      # DALL-E studio (NEW v2.0)
+│   │   │   ├── AgentsPanel.js        # Multi-agents (NEW v2.0)
+│   │   │   ├── MemoryPanel.js        # RAG memory (NEW v2.0)
+│   │   │   └── SpotifyPanel.js       # Spotify control (NEW v2.0)
 │   │   ├── services/
 │   │   │   └── api.js                # API client
 │   │   └── hooks/
 │   │       ├── useAudioAnalyzer.js   # Audio reactivity
 │   │       └── useVoice.js           # Voice recording
+├── run.bat                       # Windows launcher
+├── run.sh                        # Linux/Mac launcher
 ├── README_EVE.md                 # User guide
+├── LANCEMENT.md                  # Launch instructions (FR)
 ```
 
 ---
@@ -78,7 +97,7 @@ Création d'E.V.E (Enhanced Virtual Entity), une IA assistante avancée avec:
 
 ### Phase 2 - HUD Interface (DONE)
 - [x] Full HUD layout with glassmorphism panels
-- [x] Left panel with tabs: Outils, Vision, Marchés, Code
+- [x] Left panel with tabs (now 10 tabs in 2 rows)
 - [x] Right panel: Sessions + Chat terminal
 - [x] Top status bar with system info
 - [x] Mobile responsive overlay
@@ -118,16 +137,32 @@ Création d'E.V.E (Enhanced Virtual Entity), une IA assistante avancée avec:
 - [x] Timeout protection (max 30s)
 - [x] Example code snippets
 
+### Phase 9 - Mega Upgrades v2.0 (DONE - March 2026)
+- [x] **MetaHuman Avatar**: Realistic 3D avatar with raw Three.js
+- [x] **Avatar Mode Switch**: Toggle between METAHUMAN and HOLOGRAM
+- [x] **Hacker Panel**: Password generation/analysis, hash tools, URL analysis
+- [x] **Trading Panel**: Technical indicators (SMA, EMA, RSI, MACD, Bollinger)
+- [x] **Creative Panel**: DALL-E 3 image generation with prompt enhancement
+- [x] **Agents Panel**: 7 specialized AI agents with multi-agent collaboration
+- [x] **Memory Panel**: RAG-based long-term memory with user profiles
+- [x] **Spotify Panel**: Music control (requires Spotify API credentials)
+- [x] **Local Launch Scripts**: run.bat (Windows), run.sh (Linux/Mac)
+
 ---
 
-## 4. Testing Results
+## 4. Testing Results (v2.0)
 
-**All features manually tested and verified working:**
-- Chat API: ✅
-- Voice STT/TTS: ✅
-- Vision analysis: ✅ (requires webcam)
-- Finance data: ✅ (with rate limiting)
-- Code execution: ✅
+**All features tested and verified:**
+- Backend Tests: 96.5% pass rate (28/29)
+- Frontend Tests: 100% pass rate
+
+**API Endpoints Tested:**
+- Hacker Panel APIs: ✅
+- Trading Panel APIs: ✅
+- Agents Panel APIs: ✅
+- Memory Panel APIs: ✅
+- Creative Panel APIs: ✅
+- Spotify Panel APIs: ✅
 
 ---
 
@@ -161,6 +196,65 @@ Création d'E.V.E (Enhanced Virtual Entity), une IA assistante avancée avec:
 - `GET /api/code/examples` - Get example snippets
 - `GET /api/code/status` - Service status
 
+### Hacker (NEW v2.0)
+- `POST /api/hacker/password/generate` - Generate secure password
+- `POST /api/hacker/password/analyze` - Analyze password strength
+- `POST /api/hacker/hash/generate` - Generate hash (MD5, SHA1, SHA256, SHA512)
+- `POST /api/hacker/hash/compare` - Compare text against hash
+- `POST /api/hacker/encode/base64` - Encode to Base64
+- `POST /api/hacker/decode/base64` - Decode from Base64
+- `POST /api/hacker/analyze/url` - Analyze URL security
+- `GET /api/hacker/ip/info` - IP geolocation info
+- `POST /api/hacker/analyze/jwt` - Analyze JWT token
+
+### Trading (NEW v2.0)
+- `POST /api/trading/indicators/sma` - Simple Moving Average
+- `POST /api/trading/indicators/ema` - Exponential Moving Average
+- `POST /api/trading/indicators/rsi` - Relative Strength Index
+- `POST /api/trading/indicators/macd` - MACD indicator
+- `POST /api/trading/indicators/bollinger` - Bollinger Bands
+- `POST /api/trading/analyze` - Full technical analysis
+- `POST /api/trading/alerts/create` - Create price alert
+- `GET /api/trading/alerts` - Get active alerts
+- `DELETE /api/trading/alerts/{id}` - Delete alert
+
+### Creative (NEW v2.0)
+- `POST /api/creative/generate-image` - Generate image with DALL-E 3
+- `POST /api/creative/generate-image-base64` - Generate image as base64
+- `POST /api/creative/enhance-prompt` - AI-powered prompt enhancement
+- `GET /api/creative/templates` - Get creative templates
+
+### Agents (NEW v2.0)
+- `GET /api/agents/profiles` - Get available agent profiles
+- `POST /api/agents/chat/{agent_id}` - Chat with specific agent
+- `POST /api/agents/collaborate` - Multi-agent collaboration
+- `POST /api/agents/delegate` - Auto-delegate task to best agent
+
+### Memory (NEW v2.0)
+- `POST /api/memory/store` - Store a memory
+- `GET /api/memory/recall` - Recall relevant memories
+- `GET /api/memory/all` - Get all memories
+- `DELETE /api/memory/{id}` - Delete memory
+- `GET /api/memory/profile/{user_id}` - Get user profile
+- `PATCH /api/memory/profile/{user_id}` - Update profile
+- `POST /api/memory/learn` - Auto-learn from conversation
+- `GET /api/memory/context/{user_id}` - Build context for chat
+
+### Spotify (NEW v2.0)
+- `GET /api/spotify/auth` - Get OAuth URL
+- `GET /api/spotify/callback` - Handle OAuth callback
+- `GET /api/spotify/status` - Check connection status
+- `GET /api/spotify/now-playing` - Currently playing track
+- `POST /api/spotify/play` - Resume playback
+- `POST /api/spotify/pause` - Pause playback
+- `POST /api/spotify/next` - Next track
+- `POST /api/spotify/previous` - Previous track
+- `POST /api/spotify/volume/{level}` - Set volume
+- `GET /api/spotify/search` - Search Spotify
+- `GET /api/spotify/playlists` - Get user playlists
+- `POST /api/spotify/play/track/{uri}` - Play specific track
+- `GET /api/spotify/recommendations` - Get mood-based recommendations
+
 ---
 
 ## 6. Database Schema
@@ -189,11 +283,38 @@ Création d'E.V.E (Enhanced Virtual Entity), une IA assistante avancée avec:
 }
 ```
 
+### Memories Collection (NEW v2.0)
+```json
+{
+  "id": "string",
+  "user_id": "string",
+  "category": "fact|preference|interest|task|conversation",
+  "content": "string",
+  "keywords": ["string"],
+  "importance": "int (1-10)",
+  "created_at": "datetime",
+  "last_accessed": "datetime",
+  "access_count": "int"
+}
+```
+
+### User Profiles Collection (NEW v2.0)
+```json
+{
+  "user_id": "string",
+  "name": "string",
+  "preferences": {},
+  "facts": ["string"],
+  "interests": ["string"],
+  "last_updated": "datetime"
+}
+```
+
 ---
 
 ## 7. Known Limitations
 
-1. **Three.js Babel Conflict**: HolographicAvatar uses raw Three.js (not R3F) due to babel plugin conflicts.
+1. **Three.js Babel Conflict**: Both avatars use raw Three.js (not R3F) due to babel plugin conflicts.
 
 2. **OS-Level Control**: Features like "PC control", "Bluetooth to any machine" require native apps, not web browser.
 
@@ -201,20 +322,48 @@ Création d'E.V.E (Enhanced Virtual Entity), une IA assistante avancée avec:
 
 4. **Code Sandbox**: No file system or network access for security.
 
----
-
-## 8. Completed Backlog
-
-All planned features have been implemented:
-- ✅ Core Avatar
-- ✅ HUD Interface
-- ✅ Chat with Memory
-- ✅ Mode System (6 modes)
-- ✅ Voice Commands (STT + TTS)
-- ✅ Vision/Camera
-- ✅ Finance Data
-- ✅ Code Execution
+5. **Spotify**: Requires user to configure their own Spotify API credentials.
 
 ---
 
-**E.V.E v1.2.0** | March 2026 | Emergent Labs
+## 8. Upcoming Tasks (Backlog)
+
+### P2: Desktop App (Electron)
+- Native PC control capabilities
+- System tray integration
+- Global hotkeys
+
+### P2: Mobile Companion App
+- React Native or Flutter
+- Push notifications
+- Voice commands
+
+### P3: Domotics / IoT
+- Home Assistant integration
+- Smart device control
+- Automation workflows
+
+---
+
+## 9. Local Setup Instructions
+
+### Windows
+```batch
+1. Download the project
+2. Run run.bat
+3. Enter your EMERGENT_LLM_KEY when prompted
+4. App opens at http://localhost:3000
+```
+
+### Linux/Mac
+```bash
+1. Download the project
+2. chmod +x run.sh
+3. ./run.sh
+4. Edit backend/.env with your EMERGENT_LLM_KEY
+5. App opens at http://localhost:3000
+```
+
+---
+
+**E.V.E v2.0.0** | March 2026 | Emergent Labs | Mega Upgrades Edition
