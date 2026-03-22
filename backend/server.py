@@ -66,17 +66,30 @@ async def get_status_checks():
     
     return status_checks
 
-# Import and include chat routes
+# Import and include all routes
 from routes.chat import router as chat_router
 from routes.voice import router as voice_router
 from routes.vision import router as vision_router
 from routes.finance import router as finance_router
 from routes.code import router as code_router
+from routes.memory import router as memory_router
+from routes.creative import router as creative_router
+from routes.hacker import router as hacker_router
+from routes.trading import router as trading_router
+from routes.agents import router as agents_router
+from routes.spotify import router as spotify_router
+
 api_router.include_router(chat_router)
 api_router.include_router(voice_router)
 api_router.include_router(vision_router)
 api_router.include_router(finance_router)
 api_router.include_router(code_router)
+api_router.include_router(memory_router)
+api_router.include_router(creative_router)
+api_router.include_router(hacker_router)
+api_router.include_router(trading_router)
+api_router.include_router(agents_router)
+api_router.include_router(spotify_router)
 
 # Include the router in the main app
 app.include_router(api_router)
