@@ -115,7 +115,7 @@ export const ChatPanel = ({
             >
               <div 
                 className={`
-                  max-w-[85%] px-4 py-3 rounded-sm relative group
+                  max-w-[85%] px-4 py-3 rounded-sm relative group overflow-hidden
                   ${msg.role === 'user' 
                     ? 'bg-cyan-500/10 border border-cyan-500/30 text-cyan-100' 
                     : 'bg-slate-800/50 border border-slate-600/30 text-slate-200'
@@ -156,7 +156,7 @@ export const ChatPanel = ({
                     )}
                   </div>
                 )}
-                <p className="font-mono text-sm leading-relaxed whitespace-pre-wrap">
+                <p className="font-mono text-sm leading-relaxed whitespace-pre-wrap break-words overflow-wrap-anywhere">
                   {msg.content}
                 </p>
               </div>

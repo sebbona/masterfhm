@@ -327,3 +327,9 @@
     padding: 0 12px;
   }
 }
+
+/* Utility for word breaking */
+.overflow-wrap-anywhere {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
