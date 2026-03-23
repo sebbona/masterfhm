@@ -8,12 +8,10 @@ echo    E.V.E - Lancement v2.0
 echo ========================================
 echo.
 
-REM Se placer dans le repertoire du script
 pushd %~dp0
 echo Dossier: %CD%
 echo.
 
-REM Verifier les dossiers
 if not exist "backend" (
     echo ERREUR: Dossier 'backend' introuvable!
     pause
@@ -25,7 +23,6 @@ if not exist "frontend" (
     exit /b 1
 )
 
-REM Verifier Python et Node
 python --version >nul 2>&1
 if %errorlevel% neq 0 (
     echo ERREUR: Python non installe - https://www.python.org/downloads/
@@ -76,7 +73,6 @@ echo.
 echo [2/5] Configuration Frontend...
 cd frontend
 
-REM Creer .env avec port 8005
 (
     echo FAST_REFRESH=false
     echo REACT_APP_BACKEND_URL=http://localhost:8005
@@ -94,7 +90,11 @@ if not exist "node_modules" (
     )
 )
 
-REM Installer serve globalement si necessaire
+REM Fix pour ajv (Node.js v24+)
+echo      Fix ajv...
+call npm install ajv@^8.12.0 --legacy-peer-deps -q
+
+REM Installer serve
 call npm list -g serve >nul 2>&1
 if %errorlevel% neq 0 (
     echo      Installation de serve...
@@ -106,7 +106,7 @@ cd ..
 
 REM ========== BUILD FRONTEND ==========
 echo.
-echo [3/5] Build Frontend (peut prendre 1-2 min)...
+echo [3/5] Build Frontend (1-2 min)...
 cd frontend
 call npm run build
 if %errorlevel% neq 0 (
