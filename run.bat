@@ -6,7 +6,7 @@ echo    E.V.E - Lancement v2.0
 echo ========================================
 echo.
 
-REM Vérifier Python
+REM Verifier Python
 where python >nul 2>nul
 if %errorlevel% neq 0 (
     echo ERREUR: Python non installe
@@ -15,7 +15,7 @@ if %errorlevel% neq 0 (
     exit /b 1
 )
 
-REM Vérifier Node.js
+REM Verifier Node.js
 where node >nul 2>nul
 if %errorlevel% neq 0 (
     echo ERREUR: Node.js non installe
@@ -54,7 +54,7 @@ cd ..
 echo [2/4] Frontend - Installation...
 cd frontend
 
-REM Supprimer node_modules/.bin si problème
+REM Supprimer node_modules/.bin si probleme
 if exist node_modules (
     echo      Verification des dependances...
     if not exist node_modules\.bin\react-scripts.cmd (
@@ -63,10 +63,10 @@ if exist node_modules (
     )
 )
 
-REM Installer les dépendances si nécessaire
+REM Installer les dependances si necessaire
 if not exist node_modules (
     echo      Installation des packages Node.js (peut prendre quelques minutes)...
-    call npm install
+    call npm install --legacy-peer-deps
     if %errorlevel% neq 0 (
         echo ERREUR: npm install a echoue
         echo Essayez: npm cache clean --force
@@ -75,7 +75,7 @@ if not exist node_modules (
     )
 )
 
-REM Vérifier que react-scripts est bien installé
+REM Verifier que react-scripts est bien installe
 if not exist node_modules\.bin\react-scripts.cmd (
     echo ERREUR: react-scripts non installe correctement
     echo Supprimez le dossier node_modules et relancez le script
@@ -88,13 +88,13 @@ echo REACT_APP_BACKEND_URL=http://localhost:8001> .env
 cd ..
 
 echo [3/4] Lancement Backend...
-start "E.V.E Backend" cmd /k "cd backend && call venv\Scripts\activate.bat && uvicorn server:app --host 0.0.0.0 --port 8001 --reload"
+start "EVE-Backend" cmd /k "cd backend && call venv\Scripts\activate.bat && uvicorn server:app --host 0.0.0.0 --port 8001 --reload"
 
 echo      Attente du demarrage du backend...
 timeout /t 5 /nobreak >nul
 
 echo [4/4] Lancement Frontend...
-start "E.V.E Frontend" cmd /k "cd frontend && npm start"
+start "EVE-Frontend" cmd /k "cd frontend && npm start"
 
 echo.
 echo ========================================
