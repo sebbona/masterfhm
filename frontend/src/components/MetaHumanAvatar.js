@@ -496,7 +496,7 @@ export const MetaHumanAvatar = ({
       halo.geometry.dispose();
       halo.material.dispose();
     };
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <div

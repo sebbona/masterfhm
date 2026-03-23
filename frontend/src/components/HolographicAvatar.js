@@ -494,7 +494,7 @@ export const HolographicAvatar = ({
       particleMat.dispose();
       fragments.group.children.forEach(ch => ch.material.dispose());
     };
-  }, [size]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [size]);
 
   return (
     <div
