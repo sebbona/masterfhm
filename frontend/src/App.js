@@ -9,6 +9,7 @@ import './App.css';
 // Components
 import { HolographicAvatar } from './components/HolographicAvatar';
 import { MetaHumanAvatar } from './components/MetaHumanAvatar';
+import { ControlPanel } from './components/ControlPanel';
 import { ModeSwitch, getModeColor } from './components/ModeSwitch';
 import { ChatPanel } from './components/ChatPanel';
 import { ToolsPanel } from './components/ToolsPanel';
@@ -49,6 +50,16 @@ function App() {
   const [leftTab, setLeftTab] = useState('tools'); // tools, vision, finance, code, hacker, trading, creative, agents, memory, spotify
   const [rightTab, setRightTab] = useState('chat'); // chat, sessions
   const [avatarMode, setAvatarMode] = useState('metahuman'); // 'holographic' or 'metahuman'
+  
+  // Avatar settings
+  const [avatarSettings, setAvatarSettings] = useState({
+    color: '#00F3FF',
+    rotationSpeed: 0.25,
+    glowIntensity: 1.6,
+    displacementScale: 0.12,
+    particleCount: 350,
+    wireframe: true
+  });
 
   // Audio
   const audioAnalyzer = useAudioAnalyzer();
@@ -300,36 +311,37 @@ function App() {
           {leftPanelOpen ? <ChevronLeft size={16} /> : <ChevronRight size={16} />}
         </button>
 
+        {/* Avatar Mode Toggle - Fixed position below mode bar */}
+        <div className="fixed top-[120px] left-1/2 -translate-x-1/2 z-50 flex gap-1 bg-black/70 backdrop-blur-md rounded-full p-1.5 border border-cyan-500/30 shadow-lg">
+          <button
+            onClick={() => setAvatarMode('metahuman')}
+            className={`px-4 py-1.5 rounded-full text-[10px] font-semibold tracking-wider transition-all
+              ${avatarMode === 'metahuman' 
+                ? 'bg-cyan-500/30 text-cyan-400 border border-cyan-400/50' 
+                : 'text-slate-500 hover:text-slate-300 border border-transparent'}`}
+            data-testid="avatar-mode-metahuman"
+          >
+            <User size={12} className="inline mr-1" />
+            METAHUMAN
+          </button>
+          <button
+            onClick={() => setAvatarMode('holographic')}
+            className={`px-4 py-1.5 rounded-full text-[10px] font-semibold tracking-wider transition-all
+              ${avatarMode === 'holographic' 
+                ? 'bg-purple-500/30 text-purple-400 border border-purple-400/50' 
+                : 'text-slate-500 hover:text-slate-300 border border-transparent'}`}
+            data-testid="avatar-mode-holographic"
+          >
+            HOLOGRAM
+          </button>
+        </div>
+
         {/* Center - 3D Avatar */}
         <div className="eve-center" data-testid="eve-center">
-          {/* Avatar Mode Toggle */}
-          <div className="absolute bottom-24 left-1/2 -translate-x-1/2 z-10 flex gap-1 bg-black/50 backdrop-blur-sm rounded-full p-1">
-            <button
-              onClick={() => setAvatarMode('metahuman')}
-              className={`px-3 py-1 rounded-full text-[9px] font-semibold tracking-wider transition-all
-                ${avatarMode === 'metahuman' 
-                  ? 'bg-cyan-500/30 text-cyan-400' 
-                  : 'text-slate-500 hover:text-slate-300'}`}
-              data-testid="avatar-mode-metahuman"
-            >
-              <User size={12} className="inline mr-1" />
-              METAHUMAN
-            </button>
-            <button
-              onClick={() => setAvatarMode('holographic')}
-              className={`px-3 py-1 rounded-full text-[9px] font-semibold tracking-wider transition-all
-                ${avatarMode === 'holographic' 
-                  ? 'bg-cyan-500/30 text-cyan-400' 
-                  : 'text-slate-500 hover:text-slate-300'}`}
-              data-testid="avatar-mode-holographic"
-            >
-              HOLOGRAM
-            </button>
-          </div>
 
           {avatarMode === 'metahuman' ? (
             <MetaHumanAvatar
-              color={modeColor}
+              color={avatarSettings.color}
               skinTone="#e0b8a0"
               audioDataRef={audioAnalyzer.audioDataRef}
               isSpeaking={voice.isSpeaking}
@@ -337,31 +349,31 @@ function App() {
           ) : (
             <HolographicAvatar
               size={1.8}
-              color={modeColor}
-              particleCount={350}
-              rotationSpeed={0.25}
-              glowIntensity={1.6}
-              displacementScale={0.12}
-              wireframe={true}
+              color={avatarSettings.color}
+              particleCount={avatarSettings.particleCount}
+              rotationSpeed={avatarSettings.rotationSpeed}
+              glowIntensity={avatarSettings.glowIntensity}
+              displacementScale={avatarSettings.displacementScale}
+              wireframe={avatarSettings.wireframe}
               audioDataRef={audioAnalyzer.audioDataRef}
             />
           )}
 
-          {/* Avatar Controls */}
+          {/* Avatar Controls - Mic button */}
           <div className="eve-avatar-controls" data-testid="eve-avatar-controls">
             <motion.button
               onClick={audioAnalyzer.isActive ? audioAnalyzer.stop : audioAnalyzer.startMicrophone}
               className="eve-control-btn"
               style={{ 
                 borderColor: audioAnalyzer.isActive && audioAnalyzer.source === 'mic' 
-                  ? modeColor : 'rgba(100,116,139,0.3)'
+                  ? avatarSettings.color : 'rgba(100,116,139,0.3)'
               }}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               data-testid="mic-toggle"
             >
               {audioAnalyzer.isActive && audioAnalyzer.source === 'mic' 
-                ? <Mic size={16} style={{ color: modeColor }} />
+                ? <Mic size={16} style={{ color: avatarSettings.color }} />
                 : <MicOff size={16} className="text-slate-500" />
               }
             </motion.button>
@@ -403,6 +415,22 @@ function App() {
             </motion.div>
           )}
         </div>
+
+        {/* Control Panel for Avatar Settings - Outside eve-center */}
+        <ControlPanel 
+          settings={avatarSettings}
+          onChange={setAvatarSettings}
+          audio={{
+            isActive: audioAnalyzer.isActive,
+            source: audioAnalyzer.source,
+            sensitivity: audioAnalyzer.sensitivity || 1.5,
+            setSensitivity: audioAnalyzer.setSensitivity || (() => {}),
+            startMic: audioAnalyzer.startMicrophone,
+            startFile: audioAnalyzer.startFile,
+            stopAll: audioAnalyzer.stop,
+            fileName: audioAnalyzer.fileName
+          }}
+        />
 
         {/* Right Panel Toggle */}
         <button

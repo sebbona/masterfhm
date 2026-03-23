@@ -14,7 +14,7 @@ const COLOR_PRESETS = [
 ];
 
 export const ControlPanel = ({ settings, onChange, audio }) => {
-  const [isOpen, setIsOpen] = useState(true);
+  const [isOpen, setIsOpen] = useState(false);
 
   const update = (key, value) => {
     onChange({ ...settings, [key]: value });
@@ -22,30 +22,30 @@ export const ControlPanel = ({ settings, onChange, audio }) => {
 
   return (
     <>
-      {/* Toggle Button */}
+      {/* Toggle Button - Fixed position with high z-index */}
       <button
         data-testid="toggle-controls-btn"
         onClick={() => setIsOpen(!isOpen)}
-        className="fixed top-6 right-6 z-50 w-11 h-11 rounded-full flex items-center justify-center
-          backdrop-blur-xl bg-black/40 border border-white/10 text-cyan-400
-          hover:border-cyan-400/40 hover:shadow-[0_0_15px_rgba(0,243,255,0.2)]
+        className="fixed top-[130px] left-1/2 translate-x-[180px] z-[100] w-10 h-10 rounded-full flex items-center justify-center
+          backdrop-blur-xl bg-black/70 border border-cyan-500/30 text-cyan-400
+          hover:border-cyan-400/60 hover:shadow-[0_0_15px_rgba(0,243,255,0.3)]
           transition-all duration-300"
       >
-        {isOpen ? <X size={18} /> : <Settings size={18} />}
+        {isOpen ? <X size={16} /> : <Settings size={16} />}
       </button>
 
       <AnimatePresence>
         {isOpen && (
           <motion.div
             data-testid="control-panel"
-            initial={{ opacity: 0, x: 60, scale: 0.95 }}
-            animate={{ opacity: 1, x: 0, scale: 1 }}
-            exit={{ opacity: 0, x: 60, scale: 0.95 }}
-            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed top-20 right-6 z-40 w-72
-              backdrop-blur-xl bg-black/50 border border-white/[0.08]
-              rounded-2xl shadow-[0_8px_32px_rgba(0,0,0,0.5)]
-              overflow-hidden"
+            initial={{ opacity: 0, y: -20, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -20, scale: 0.95 }}
+            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            className="fixed top-[180px] left-1/2 translate-x-[50px] z-[99] w-64
+              backdrop-blur-xl bg-black/90 border border-cyan-500/30
+              rounded-xl shadow-[0_8px_32px_rgba(0,0,0,0.5)]
+              overflow-hidden max-h-[55vh] overflow-y-auto"
           >
             {/* Header */}
             <div className="px-5 pt-5 pb-3 border-b border-white/[0.06]">
