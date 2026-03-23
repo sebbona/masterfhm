@@ -4,30 +4,30 @@
  */
 import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import '@/App.css';
+import './App.css';
 
 // Components
-import { HolographicAvatar } from '@/components/HolographicAvatar';
-import { MetaHumanAvatar } from '@/components/MetaHumanAvatar';
-import { ModeSwitch, getModeColor } from '@/components/ModeSwitch';
-import { ChatPanel } from '@/components/ChatPanel';
-import { ToolsPanel } from '@/components/ToolsPanel';
-import { StatusBar } from '@/components/StatusBar';
-import { SessionPanel } from '@/components/SessionPanel';
-import { VisionPanel } from '@/components/VisionPanel';
-import { FinancePanel } from '@/components/FinancePanel';
-import { CodePanel } from '@/components/CodePanel';
-import { HackerPanel } from '@/components/HackerPanel';
-import { TradingPanel } from '@/components/TradingPanel';
-import { CreativePanel } from '@/components/CreativePanel';
-import { AgentsPanel } from '@/components/AgentsPanel';
-import { MemoryPanel } from '@/components/MemoryPanel';
-import { SpotifyPanel } from '@/components/SpotifyPanel';
-import { useAudioAnalyzer } from '@/hooks/useAudioAnalyzer';
-import { useVoice } from '@/hooks/useVoice';
+import { HolographicAvatar } from './components/HolographicAvatar';
+import { MetaHumanAvatar } from './components/MetaHumanAvatar';
+import { ModeSwitch, getModeColor } from './components/ModeSwitch';
+import { ChatPanel } from './components/ChatPanel';
+import { ToolsPanel } from './components/ToolsPanel';
+import { StatusBar } from './components/StatusBar';
+import { SessionPanel } from './components/SessionPanel';
+import { VisionPanel } from './components/VisionPanel';
+import { FinancePanel } from './components/FinancePanel';
+import { CodePanel } from './components/CodePanel';
+import { HackerPanel } from './components/HackerPanel';
+import { TradingPanel } from './components/TradingPanel';
+import { CreativePanel } from './components/CreativePanel';
+import { AgentsPanel } from './components/AgentsPanel';
+import { MemoryPanel } from './components/MemoryPanel';
+import { SpotifyPanel } from './components/SpotifyPanel';
+import { useAudioAnalyzer } from './hooks/useAudioAnalyzer';
+import { useVoice } from './hooks/useVoice';
 
 // Services
-import * as api from '@/services/api';
+import * as api from './services/api';
 
 // Icons
 import { 

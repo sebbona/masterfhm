@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Slider } from '@/components/ui/slider';
-import { Switch } from '@/components/ui/switch';
+import { Slider } from '../components/ui/slider';
+import { Switch } from '../components/ui/switch';
 import { Settings, RotateCcw, Sparkles, Layers, Move, X, Mic, Music, Volume2, Square } from 'lucide-react';
 
 const COLOR_PRESETS = [
